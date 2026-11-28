@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>종현 컴퍼니 · Jonghyun Co.</title>
+<meta name="description" content="한글 ㅈ을 닮은 핑크색 비서 종현이가 부서마다 일하는 회사를 그린 인터랙티브 사이트.">
+<meta name="theme-color" content="#ffeaf3">
+<meta property="og:title" content="종현 컴퍼니 · Jonghyun Co.">
+<meta property="og:description" content="비서 종현이가 여섯 개 부서에서 일하는 회사를 구경해 보세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23fff0f6'/%3E%3Cg stroke='%23ff5c9a' stroke-width='15' stroke-linecap='round' fill='none'%3E%3Cpath d='M28 42h64'/%3E%3Cpath d='M55 44 39 88'/%3E%3Cpath d='M65 44 81 88'/%3E%3C/g%3E%3Ccircle cx='47' cy='42' r='5.5' fill='%232b1b26'/%3E%3Ccircle cx='73' cy='42' r='5.5' fill='%232b1b26'/%3E%3C/svg%3E">
+<style>
+:root{
+  --pink:#ff5c9a; --pink-deep:#e8397f; --pink-soft:#ffd0e2; --pink-line:#ffdbea;
+  --ink:#2b1b26; --ink-soft:#6b4a5c; --ink-mute:#9a7b8b;
+  --cream:#fff7fa; --card:#fffdfe;
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,"Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);line-height:1.6;
+  background:radial-gradient(120% 80% at 8% 0%,#ffe6f1 0,transparent 42%),
+             radial-gradient(100% 70% at 96% 4%,#e9f4ff 0,transparent 40%),
+             #fff7fa;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,92,154,.13) 1px,transparent 1px);
+  background-size:24px 24px;opacity:.55;
+}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0}
+button{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,4vw,28px);position:relative;z-index:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,247,250,.84);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid var(--pink-line)}
+.topbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px clamp(12px,3vw,24px)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;flex:none}
+.logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 6px 10px rgba(255,92,154,.35));animation:charBob 3.2s ease-in-out infinite}
+.logo svg{display:block;width:100%;height:100%}
+.brand-text strong{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.brand-text small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--ink-mute);line-height:1.4}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:#eafaf1;border:1px solid #b8ecc9;color:#1a7a45;font-size:12px;font-weight:800;white-space:nowrap}
+.badge .clock{font-variant-numeric:tabular-nums;font-weight:900;color:#3f7d5e}
+.dot{width:7px;height:7px;border-radius:50%;background:#38c172;position:relative;flex:none;display:inline-block}
+.dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #38c172;opacity:.55;animation:ping 1.9s ease-out infinite}
+.spacer{flex:1}
+.actions{display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;border:2px solid transparent;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible{outline:3px solid #ff9dc2;outline-offset:2px}
+.btn-snack{background:linear-gradient(180deg,#ffdd83,#ffc13b);color:#4a2b00;box-shadow:0 8px 18px -9px rgba(255,193,59,.95)}
+.btn-meet{background:linear-gradient(180deg,#ff87b7,#ff4f92);color:#fff;box-shadow:0 8px 20px -9px rgba(255,79,146,.95)}
+.btn-ghost{background:#fff;border-color:var(--pink-line);color:var(--pink-deep)}
+.btn-lg{padding:13px 21px;font-size:15px}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:rgba(74,43,0,.14);font-size:11.5px;font-weight:900}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:clamp(30px,6vw,62px) 0 6px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--pink-line);color:#c2377a;font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:999px;box-shadow:0 10px 22px -16px rgba(232,57,127,.9)}
+.hero h1{font-size:clamp(30px,6.6vw,56px);line-height:1.14;letter-spacing:-.035em;font-weight:900;margin:16px 0 12px}
+.hero h1 .hl{color:var(--pink-deep);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.24em;background:linear-gradient(90deg,#ffd0e2,#ffdfe9);border-radius:99px;z-index:-1}
+.hero p.lead{color:var(--ink-soft);max-width:640px;margin:0 auto;font-size:clamp(14px,2.3vw,16.5px);font-weight:600}
+.hero-cta{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.stats{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{background:#fff;border:1px solid var(--pink-line);border-radius:16px;padding:9px 15px;min-width:92px;box-shadow:0 12px 26px -22px rgba(232,57,127,.9)}
+.stat b{display:block;font-size:18px;color:var(--pink-deep);letter-spacing:-.02em}
+.stat span{font-size:11px;color:var(--ink-mute);font-weight:800;letter-spacing:.05em}
+
+/* ---------- ticker ---------- */
+.ticker{margin:26px auto 0;background:#fff;border:1px solid var(--pink-line);border-radius:999px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.ticker-track{display:flex;gap:26px;width:max-content;padding:10px 0;animation:marquee 44s linear infinite}
+.ticker span{font-size:12.5px;font-weight:700;color:#8a5a72;white-space:nowrap}
+.ticker b{color:var(--pink-deep)}
+
+/* ---------- building ---------- */
+.building{position:relative;margin:26px auto 0;border-radius:34px;background:linear-gradient(180deg,#ffeaf3,#ffdcea);border:2px solid var(--pink-soft);box-shadow:0 34px 70px -46px rgba(232,57,127,.85),inset 0 1px 0 #fff;z-index:1}
+.roof{height:62px;border-radius:32px 32px 0 0;background:linear-gradient(180deg,#ff9dc2,#ff77ad);display:grid;place-items:center;position:relative;border-bottom:2px solid var(--pink-soft)}
+.roof-sign{font-weight:900;letter-spacing:.3em;font-size:clamp(10.5px,2.3vw,13.5px);color:#fff;text-shadow:0 2px 0 rgba(160,20,70,.18);padding-left:.3em}
+.antenna{position:absolute;right:clamp(20px,4vw,34px);top:-26px;width:2px;height:28px;background:#d9487f;border-radius:2px}
+.antenna::after{content:"";position:absolute;left:-4px;top:-9px;width:10px;height:10px;border-radius:50%;background:#ffd66b;box-shadow:0 0 0 5px rgba(255,214,107,.32);animation:beacon 2.4s ease-in-out infinite}
+.building-body{padding:clamp(14px,3vw,24px) clamp(12px,2.6vw,22px) clamp(20px,3vw,28px)}
+.floor{margin-bottom:clamp(16px,2.6vw,22px)}
+.floor:last-child{margin-bottom:0}
+.floor-head{display:flex;align-items:center;gap:9px;margin:0 4px 10px}
+.floor-num{font-weight:900;font-size:12.5px;color:#fff;background:var(--pink-deep);padding:3px 9px;border-radius:8px;letter-spacing:.06em;box-shadow:0 6px 12px -8px rgba(232,57,127,1)}
+.floor-name{font-size:12px;font-weight:800;color:#b2447b;letter-spacing:.02em}
+.floor-head i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#ffbcd8 0 10px,transparent 10px 18px);border-radius:2px}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,20px)}
+@media(max-width:720px){.rooms{grid-template-columns:1fr}}
+
+.room{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:2px solid #ffe0ee;box-shadow:0 16px 34px -26px rgba(232,57,127,.95);cursor:pointer;padding:0;text-align:left;
+  transition:transform .22s ease,box-shadow .22s ease;display:block;width:100%;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.room:hover{transform:translateY(-5px);box-shadow:0 24px 48px -24px rgba(232,57,127,.9)}
+.room:focus-visible{outline:3px solid #ff8db8;outline-offset:3px}
+.room-scene{position:relative;background:linear-gradient(168deg,var(--wall1),var(--wall2));overflow:hidden}
+.room-scene::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.6),transparent 58%);pointer-events:none}
+.scene{display:block;width:100%;height:auto}
+.room-live{position:absolute;top:9px;right:9px;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.88);border-radius:999px;padding:4px 9px;font-size:10px;font-weight:900;color:#1a7a45;letter-spacing:.02em;z-index:2;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+.room-live .dot{width:6px;height:6px}
+.room-info{padding:11px 13px 13px;background:#fff;border-top:1px solid #ffe9f2}
+.room-top{display:flex;align-items:center;gap:7px}
+.room-emoji{font-size:16px;line-height:1}
+.room-name{font-weight:900;font-size:14.5px;letter-spacing:-.02em;flex:1}
+.room-open{font-size:10.5px;font-weight:900;color:var(--pink-deep);opacity:0;transform:translateX(-4px);transition:.2s}
+.room:hover .room-open,.room:focus-visible .room-open{opacity:1;transform:none}
+.room-desc{display:block;font-size:11.8px;color:var(--ink-mute);font-weight:700;line-height:1.5;margin-top:2px;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+
+/* scene colors */
+.room[data-dept="morning"]{--wall1:#fff6e6;--wall2:#ffe9c9;--flr:#f2d5a6;--acc:#ffb347;--acc2:#ffdfa0;--wood:#c98d55}
+.room[data-dept="ateez"]{--wall1:#3d2247;--wall2:#5a2a52;--flr:#331c3a;--acc:#ff5c9a;--acc2:#b06bff;--wood:#6d3a63}
+.room[data-dept="mail"]{--wall1:#e9fbf5;--wall2:#d3f2e7;--flr:#bfe6da;--acc:#25b48f;--acc2:#7fe0c6;--wood:#0f8f72}
+.room[data-dept="studio"]{--wall1:#f4edff;--wall2:#e6d9ff;--flr:#d8c8f3;--acc:#8b5cf6;--acc2:#ffd66b;--wood:#a78bfa}
+.room[data-dept="study"]{--wall1:#eaf3ff;--wall2:#d8e7ff;--flr:#c3d8f6;--acc:#3b82f6;--acc2:#ffd66b;--wood:#8fb6e8}
+.room[data-dept="front"]{--wall1:#fff2f8;--wall2:#ffdcec;--flr:#f7c9dd;--acc:#ff5c9a;--acc2:#ffd66b;--wood:#e873a3}
+
+/* scene drawing helpers */
+.scene .rm-floor{fill:var(--flr)}
+.scene .char{transform-box:fill-box;transform-origin:50% 100%;animation:charBob 3s ease-in-out infinite}
+.scene .s-sky{fill:#bfe6ff}
+.scene .s-sun{fill:#ffcf4d}
+.scene .s-cloud{fill:#fff;opacity:.95}
+.scene .s-frame{fill:none;stroke:#fff8ec;stroke-width:7}
+.scene .s-sill{fill:#fff8ec}
+.scene .s-board rect{fill:#fffdf7;stroke:#f1dcb6;stroke-width:2}
+.scene .s-board .b0{fill:#e8d6b4;stroke:none}
+.scene .s-board .b1{fill:#ffd66b;stroke:none}
+.scene .s-board .b2{fill:#ffb347;stroke:none}
+.scene .s-board .b3{fill:#ff8f5c;stroke:none}
+.scene .s-board .b4{fill:#ffcf4d;stroke:none}
+.scene .s-desk rect{fill:var(--wood)}
+.scene .s-mug rect{fill:#fff}
+.scene .s-mug .steam{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;opacity:.85;animation:rise 2.6s ease-in-out infinite}
+.scene .s-mug .s2{animation-delay:.9s}
+.scene .s-plant path{fill:#7fc79a}
+.scene .s-plant rect{fill:#e0835f}
+.scene .s-poster rect{fill:#241028;stroke:#ff9dc2;stroke-width:3}
+.scene .s-poster .hp{fill:#ff5c9a}
+.scene .s-cam rect{fill:#1e1224;stroke:#ff9dc2;stroke-width:2.5}
+.scene .s-cam .lens{fill:#5ad0ff;stroke:#fff;stroke-width:2.5}
+.scene .s-flash path,.scene .s-flash circle{fill:none;stroke:#fff2a8;stroke-width:3;stroke-linecap:round;animation:flash 2.8s ease-in-out infinite}
+.scene .s-flash circle{fill:#fff2a8;stroke:none}
+.scene .hearts path{fill:#ff7ab5;animation:floatUp 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.scene .hearts .h2{animation-delay:1.1s;fill:#ffb3d1}
+.scene .hearts .h3{animation-delay:2.1s}
+.scene .s-screen rect{fill:#0f2f2a;stroke:#8fe3cf;stroke-width:2.5}
+.scene .s-screen .ln{fill:#7fe0c6;stroke:none;opacity:.85}
+.scene .s-screen .ln2{fill:#3fb99b;stroke:none}
+.scene .s-alert{fill:#ff5a5a;animation:blink 1.5s steps(1,end) infinite}
+.scene .s-conv .belt{fill:#8fd7c4}
+.scene .s-conv .roller{fill:#5fb8a4}
+.scene .s-conv .s-box{animation:convey 4.6s linear infinite}
+.scene .s-conv .s-box rect{fill:#e0a76a;stroke:#a9713c;stroke-width:2}
+.scene .s-conv .s-box .tape{fill:#ffd66b;stroke:none}
+.scene .s-phone rect{fill:#fff;stroke:var(--acc);stroke-width:3}
+.scene .s-phone .scr{fill:url(#wpg);stroke:none}
+.scene .s-easel .wood{stroke:var(--wood);fill:none;stroke-linecap:round}
+.scene .s-easel .canvas{fill:#fffdf8;stroke:var(--wood);stroke-width:3}
+.scene .s-easel .p1{fill:#ff8fb8}
+.scene .s-easel .p2{fill:#a78bfa;opacity:.85}
+.scene .sparks path{stroke:var(--acc2);stroke-width:3;stroke-linecap:round;fill:none;animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.scene .sparks .sp2{animation-delay:.8s}
+.scene .sparks .sp3{animation-delay:1.6s}
+.scene .s-lamp .pole{stroke:#8d6bb0;stroke-width:4;fill:none;stroke-linecap:round}
+.scene .s-lamp .shade{fill:#ffd66b;stroke:#f0b73d;stroke-width:2}
+.scene .s-lamp .glow{fill:#ffe9a8;opacity:.45;animation:glowPulse 3s ease-in-out infinite}
+.scene .s-numbers text{font-family:var(--font);font-weight:900;fill:var(--acc);opacity:.7;animation:driftUp 3.4s ease-in-out infinite}
+.scene .s-numbers .n2{animation-delay:1s;fill:#7fb0ff}
+.scene .s-numbers .n3{animation-delay:2s;fill:#9cc4ff}
+.scene .s-desk .books .bk1{fill:#9fc0ea;stroke:#7ba4d8;stroke-width:2}
+.scene .s-desk .books .bk2{fill:#ffd66b;stroke:#e8b93f;stroke-width:2}
+.scene .s-counter rect{fill:var(--wood)}
+.scene .s-counter .top{fill:#ffe3ef}
+.scene .s-bell path{fill:var(--acc2)}
+.scene .s-bell rect{fill:#ffbe4d}
+.scene .s-bubbles rect{fill:#fff;stroke:#ffc2da;stroke-width:2;animation:pop 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom left}
+.scene .s-bubbles .bb2{animation-delay:1.2s}
+.scene .s-bubbles circle{fill:#ffa9c9}
+.scene .cheer{animation:cheerJump .46s ease-in-out 4}
+
+/* ---------- rules ---------- */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,18px);margin:clamp(26px,4vw,44px) auto 0}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.rule{background:#fff;border:1px solid var(--pink-line);border-radius:20px;padding:18px;box-shadow:0 16px 34px -30px rgba(232,57,127,.9)}
+.rule b{display:flex;align-items:center;gap:8px;font-size:14.5px;letter-spacing:-.02em}
+.rule b i{font-style:normal;font-size:18px}
+.rule p{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:6px;line-height:1.6}
+
+/* ---------- footer ---------- */
+.foot{margin-top:clamp(30px,5vw,54px);padding:26px 0 40px;border-top:1px solid var(--pink-line);text-align:center;position:relative;z-index:1}
+.foot p{font-size:12px;color:var(--ink-mute);font-weight:600}
+.foot .sign{font-weight:900;color:var(--pink-deep);font-size:13.5px;margin-bottom:6px;letter-spacing:-.01em}
+
+/* ---------- panel ---------- */
+.scrim{position:fixed;inset:0;background:rgba(43,27,38,.42);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .26s}
+.scrim.show{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fffafc;z-index:90;display:flex;flex-direction:column;overflow:auto;
+  border-left:2px solid var(--pink-line);box-shadow:-30px 0 70px -40px rgba(43,27,38,.7);transform:translateX(102%);transition:transform .34s cubic-bezier(.4,0,.2,1);overscroll-behavior:contain}
+.panel.show{transform:none}
+@media(max-width:600px){
+  .panel{top:auto;bottom:0;height:min(88vh,760px);width:100%;border-left:none;border-top:2px solid var(--pink-line);border-radius:26px 26px 0 0;transform:translateY(102%)}
+  .panel.show{transform:none}
+}
+.panel-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--ink-soft);font-size:17px;font-weight:900;cursor:pointer;z-index:3;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.panel-close:hover{background:#fff;color:var(--pink-deep)}
+.p-head{padding:22px 20px 20px;background:linear-gradient(168deg,var(--w1,#ffeaf3),var(--w2,#ffdcea));position:relative;border-bottom:1px solid #ffe4ee}
+.p-emoji{font-size:28px;line-height:1;display:block}
+.p-head h2{font-size:22px;letter-spacing:-.03em;margin:8px 0 8px;font-weight:900}
+.p-live{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:900;color:#1a7a45}
+.p-content{padding:18px 20px 30px}
+.p-desc{font-size:13.6px;line-height:1.75;color:#4a3340;font-weight:600}
+.p-sec{margin-top:20px}
+.p-sec h3{font-size:11px;letter-spacing:.16em;color:#b2447b;font-weight:900;margin-bottom:9px}
+.p-now{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed #ffc2da;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:800;color:#8a3f68;line-height:1.45}
+.p-now .typing{display:inline-flex;gap:3px;margin-left:auto;flex:none}
+.p-now .typing i{width:5px;height:5px;border-radius:50%;background:#ffa9c9;animation:typing 1.2s ease-in-out infinite}
+.p-now .typing i:nth-child(2){animation-delay:.18s}
+.p-now .typing i:nth-child(3){animation-delay:.36s}
+.p-tasks li{list-style:none;display:flex;gap:9px;align-items:flex-start;font-size:13.4px;font-weight:700;color:#4a3340;padding:9px 0;border-bottom:1px dashed #ffe4ee;line-height:1.5}
+.p-tasks li:last-child{border-bottom:none}
+.tick{flex:none;width:19px;height:19px;border-radius:50%;background:#ffeaf3;color:var(--pink-deep);display:grid;place-items:center;font-size:11px;font-weight:900;margin-top:1px}
+.p-actions{display:flex;gap:9px;margin-top:22px}
+.p-actions .btn{flex:1;justify-content:center;padding:12px 14px}
+.p-note{margin-top:14px;font-size:11px;color:var(--ink-mute);font-weight:700;text-align:center}
+
+/* ---------- meeting ---------- */
+.meeting{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(43,27,38,.58);backdrop-filter:blur(6px)}
+.meeting[hidden]{display:none}
+.meeting-card{width:min(560px,100%);background:#fffafc;border-radius:28px;padding:clamp(16px,3vw,22px);border:2px solid var(--pink-soft);box-shadow:0 40px 80px -40px rgba(0,0,0,.65);animation:popIn .3s cubic-bezier(.4,0,.2,1);max-height:92vh;overflow:auto}
+.meeting-head{display:flex;align-items:center;gap:9px}
+.meeting-head .badge{background:#ffe9f2;border-color:#ffc2da;color:#c2377a}
+.meeting-head .badge .dot{background:#ff5c9a}
+.meeting-head .badge .dot::after{border-color:#ff5c9a}
+.meet-timer{font-variant-numeric:tabular-nums;font-size:12px;font-weight:900;color:var(--ink-mute);letter-spacing:.04em}
+.meeting-card h2{font-size:clamp(19px,4vw,24px);letter-spacing:-.03em;margin:12px 0 4px;font-weight:900}
+.meeting-sub{font-size:12.5px;color:var(--ink-mute);font-weight:700}
+.meeting-table{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:linear-gradient(180deg,#fff,#ffeef6);border-radius:18px;padding:12px 8px 8px;border:1px solid var(--pink-line);margin-top:14px}
+.mini{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mini svg{width:100%;height:auto;max-width:52px;animation:charBob 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.mini:nth-child(2) svg{animation-delay:.18s}
+.mini:nth-child(3) svg{animation-delay:.36s}
+.mini:nth-child(4) svg{animation-delay:.54s}
+.mini:nth-child(5) svg{animation-delay:.72s}
+.mini:nth-child(6) svg{animation-delay:.9s}
+.mini em{font-style:normal;font-size:13px;line-height:1}
+.mini small{font-size:8.5px;color:var(--ink-mute);font-weight:800;white-space:nowrap;text-align:center;letter-spacing:-.02em}
+.meeting-bubble{min-height:56px;background:#fff;border:2px solid #ffd0e2;border-radius:16px;padding:12px 14px;font-weight:800;color:#8a3f68;font-size:13.5px;margin-top:12px;line-height:1.5;animation:popIn .25s ease}
+.meeting-bubble b{color:var(--pink-deep)}
+.meeting-resolve{margin-top:12px;font-size:11.5px;color:var(--ink-mute);font-weight:800;text-align:center;background:#fff3f8;border-radius:12px;padding:9px 12px}
+.meeting-foot{display:flex;gap:9px;margin-top:14px}
+.meeting-foot .btn{flex:1;justify-content:center;padding:12px}
+
+/* ---------- toasts / cookies ---------- */
+.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,430px)}
+.toast{background:#2b1b26;color:#fff;border-radius:14px;padding:11px 16px;font-size:12.8px;font-weight:700;box-shadow:0 20px 44px -22px rgba(0,0,0,.8);animation:toastIn .32s cubic-bezier(.3,1.4,.5,1) both;text-align:center;line-height:1.45}
+.toast.out{animation:toastOut .3s ease forwards}
+.cookie{position:fixed;top:-46px;font-size:26px;z-index:110;pointer-events:none;will-change:transform;animation:fall 1.9s linear forwards;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- keyframes ---------- */
+@keyframes charBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+@keyframes cheerJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(4deg)}70%{transform:translateY(-4px)}}
+@keyframes ping{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+@keyframes beacon{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes rise{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes flash{0%,86%,100%{opacity:0}88%,94%{opacity:1}}
+@keyframes floatUp{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-9px) scale(1.08);opacity:1}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+@keyframes convey{0%{transform:translateX(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(300px);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@keyframes glowPulse{0%,100%{opacity:.3}50%{opacity:.6}}
+@keyframes driftUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes writey{0%,100%{transform:rotate(0);transform-origin:left center}50%{transform:rotate(-7deg)}}
+@keyframes pop{0%,80%,100%{transform:scale(.9);opacity:.6}88%,95%{transform:scale(1.04);opacity:1}}
+@keyframes typing{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes fall{to{transform:translateY(112vh) rotate(420deg)}}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media(max-width:700px){
+  .badge .clock{display:none}
+  .brand-text small{display:none}
+  .topbar-in{gap:8px}
+  .btn{padding:9px 12px;font-size:12.5px}
+}
+@media(max-width:520px){
+  .btn .lbl{display:none}
+  .btn{padding:9px 11px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .topbar-in{gap:8px;padding:8px 10px}
+  .hero .lead br{display:none}
+}
+@media(max-width:420px){
+  .brand-text strong{font-size:14px}
+  .logo{width:38px;height:38px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="j" viewBox="0 0 120 120">
+    <g stroke="var(--j-pink,#ff5c9a)" stroke-width="19" stroke-linecap="round" fill="none">
+      <path d="M54 48 L30 96"/>
+      <path d="M66 48 L90 96"/>
+    </g>
+    <rect x="17" y="26" width="86" height="22" rx="11" fill="var(--j-pink,#ff5c9a)"/>
+    <ellipse cx="30" cy="99" rx="13" ry="7" fill="var(--j-pink,#ff5c9a)"/>
+    <ellipse cx="90" cy="99" rx="13" ry="7" fill="var(--j-pink,#ff5c9a)"/>
+    <circle cx="44" cy="37" r="8.6" fill="#fff"/>
+    <circle cx="76" cy="37" r="8.6" fill="#fff"/>
+    <circle cx="45" cy="38" r="4.1" fill="#2b1b26"/>
+    <circle cx="77" cy="38" r="4.1" fill="#2b1b26"/>
+    <circle cx="28" cy="41" r="5.4" fill="#ff3d86" opacity=".3"/>
+    <circle cx="92" cy="41" r="5.4" fill="#ff3d86" opacity=".3"/>
+    <path d="M55 54 q5 5 10 0" fill="none" stroke="#2b1b26" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <linearGradient id="wpg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff9dc2"/><stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+</defs></svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="종현 컴퍼니 홈">
+      <span class="logo"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#j"/></svg></span>
+      <span class="brand-text"><strong>종현 컴퍼니</strong><small>JONGHYUN&nbsp;CO.</small></span>
+    </a>
+    <span class="badge"><i class="dot"></i><span id="statusText">가동 중</span><span class="clock" id="clock">--:--</span></span>
+    <span class="spacer"></span>
+    <div class="actions">
+      <button class="btn btn-snack" id="snackBtn" type="button" aria-label="응원하기, 간식 주기">🍪 <span class="lbl">응원하기</span> <span class="count" id="snackCount">0</span></button>
+      <button class="btn btn-meet" id="meetBtn" type="button" aria-label="전체 회의 소집">📣 <span class="lbl">전체 회의 소집</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <span class="eyebrow">🩷 비서 1명 · 부서 6개 · 24시간 가동</span>
+    <h1>종현이가 일하는 회사,<br><span class="hl">종현 컴퍼니</span></h1>
+    <p class="lead">한글 'ㅈ'을 닮은 핑크색 비서 종현이가 부서마다 열심히 일하고 있어요.<br>방을 눌러 무슨 일을 하는지 구경해 보세요.</p>
+    <div class="hero-cta">
+      <button class="btn btn-snack btn-lg" id="snackBtn2" type="button">🍪 응원하기 (간식 주기)</button>
+      <button class="btn btn-meet btn-lg" id="meetBtn2" type="button">📣 전체 회의 소집</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>부서</span></div>
+      <div class="stat"><b>24H</b><span>가동</span></div>
+      <div class="stat"><b id="statSnack">0</b><span>받은 간식</span></div>
+      <div class="stat"><b>∞</b><span>열정</span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack">
+        <span><b>☀️ 모닝 브리핑실</b> · 오늘 미세먼지 '보통' 확인</span>
+        <span><b>🖤 에이티즈 덕질·직캠팀</b> · 새 직캠 2개 찾음</span>
+        <span><b>📦 메일·배송 감시실</b> · 택배 오늘 도착 예정</span>
+        <span><b>🎬 스튜디오 &amp; 아트실</b> · 배경화면 3종 저장</span>
+        <span><b>📚 숙제·자료 연구실</b> · 12번 문제 검산 완료</span>
+        <span><b>💬 프론트 데스크</b> · 새 메모 3건 접수</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="building wrap" id="building" aria-label="회사 플로어 맵">
+    <div class="roof"><span class="roof-sign">JONGHYUN CO.</span><span class="antenna" aria-hidden="true"></span></div>
+    <div class="building-body">
+
+      <div class="floor">
+        <div class="floor-head"><span class="floor-num">3F</span><span class="floor-name">조용한 층 · 기획과 공부</span><i></i></div>
+        <div class="rooms">
+          <article class="room reveal" data-dept="morning" tabindex="0" role="button" aria-label="모닝 브리핑실 자세히 보기">
+            <div class="room-scene">
+              <span class="room-live"><i class="dot"></i>가동 중</span>
+              <svg class="scene" viewBox="0 0 340 190" aria-hidden="true">
+                <rect class="rm-floor" x="0" y="150" width="340" height="40"/>
+                <rect class="s-sky" x="20" y="16" width="104" height="78" rx="14"/>
+                <circle class="s-sun" cx="44" cy="44" r="15"/>
+                <g class="s-cloud"><ellipse cx="96" cy="64" rx="19" ry="9"/><ellipse cx="80" cy="69" rx="13" ry="7"/></g>
+                <rect class="s-frame" x="20" y="16" width="104" height="78" rx="14"/>
+                <rect class="s-sill" x="12" y="94" width="120" height="9" rx="4.5"/>
+                <g class="s-board">
+                  <rect x="232" y="16" width="92" height="70" rx="10"/>
+                  <rect class="b0" x="244" y="26" width="42" height="6" rx="3"/>
+                  <rect class="b1" x="244" y="58" width="10" height="18" rx="3"/>
+                  <rect class="b2" x="262" y="48" width="10" height="28" rx="3"/>
+                  <rect class="b3" x="280" y="36" width="10" height="40" rx="3"/>
+                  <circle class="b4" cx="308" cy="30" r="6"/>
+                </g>
+                <use class="char" href="#j" x="116" y="56" width="112" height="112"/>
+                <g class="s-desk"><rect x="118" y="146" width="152" height="12" rx="6"/><rect x="132" y="158" width="9" height="16" rx="4"/><rect x="248" y="158" width="9" height="16" rx="4"/></g>
+                <g class="s-mug"><rect x="212" y="128" width="22" height="18" rx="5"/><path class="steam" d="M219 124 q4-6 0-11"/><path class="steam s2" d="M228 124 q4-6 0-11"/></g>
+                <g class="s-plant"><rect x="292" y="146" width="18" height="16" rx="4"/><path d="M301 146 q-11-16 0-26 q11 10 0 26"/></g>
+              </svg>
+            </div>
+            <div class="room-info">
+              <div class="room-top"><span class="room-emoji">☀️</span><span class="room-name">모닝 브리핑실</span><span class="room-open">열기 →</span></div>
+              <span class="room-desc">아침 날씨·미세먼지·하루 일정을 한 장으로</span>
+            </div>
+          </article>
+
+          <article class="room reveal" data-dept="study" tabindex="0" role="button" aria-label="숙제·자료 연구실 자세히 보기">
+            <div class="room-scene">
+              <span class="room-live"><i class="dot"></i>가동 중</span>
+              <svg class="scene" viewBox="0 0 340 190" aria-hidden="true">
+                <rect class="rm-floor" x="0" y="150" width="340" height="40"/>
+                <g class="s-lamp">
+                  <circle class="glow" cx="44" cy="104" r="26"/>
+                  <path class="pole" d="M44 150 v-42"/>
+                  <path class="shade" d="M26 108 h36 l-9-22 h-18 z"/>
+                </g>
+                <g class="s-numbers">
+                  <text class="n1" x="246" y="52">+7</text>
+                  <text class="n2" x="292" y="86">x3</text>
+                  <text class="n3" x="236" y="92">=?</text>
+                </g>
+                <use class="char" href="#j" x="118" y="54" width="112" height="112"/>
+                <g class="s-desk">
+                  <rect x="96" y="146" width="180" height="12" rx="6"/>
+                  <rect x="112" y="158" width="9" height="16" rx="4"/><rect x="252" y="158" width="9" height="16" rx="4"/>
+                  <g class="books"><rect class="bk1" x="100" y="134" width="46" height="10" rx="3"/><rect class="bk2" x="106" y="124" width="36" height="10" rx="3"/></g>
+                </g>
+              </svg>
+            </div>
+            <div class="room-info">
+              <div class="room-top"><span class="room-emoji">📚</span><span class="room-name">숙제·자료 연구실</span><span class="room-open">열기 →</span></div>
+              <span class="room-desc">수학 문제 풀이·발표 자료 정리</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="floor">
+        <div class="floor-head"><span class="floor-num">2F</span><span class="floor-name">만드는 층 · 창작과 덕질</span><i></i></div>
+        <div class="rooms">
+          <article class="room reveal" data-dept="studio" tabindex="0" role="button" aria-label="스튜디오 &amp; 아트실 자세히 보기">
+            <div class="room-scene">
+              <span class="room-live"><i class="dot"></i>가동 중</span>
+              <svg class="scene" viewBox="0 0 340 190" aria-hidden="true">
+                <rect class="rm-floor" x="0" y="150" width="340" height="40"/>
+                <g class="s-phone"><rect x="22" y="22" width="54" height="98" rx="13"/><rect class="scr" x="29" y="32" width="40" height="78" rx="7"/></g>
+                <g class="s-easel">
+                  <path class="wood" d="M206 152 L226 60"/>
+                  <path class="wood" d="M268 152 L248 60"/>
+                  <rect class="canvas" x="194" y="44" width="76" height="76" rx="4"/>
+                  <circle class="p1" cx="220" cy="70" r="11"/>
+                  <path class="p2" d="M200 108 q18-28 40-10 q14-16 26 4 v14 h-66z"/>
+                </g>
+                <use class="char" href="#j" x="92" y="52" width="112" height="112"/>
+                <g class="sparks">
+                  <path class="sp1" d="M300 40 v-12 M300 40 h12"/>
+                  <path class="sp2" d="M286 72 v-8 M286 72 h8"/>
+                  <path class="sp3" d="M310 96 v-8 M310 96 h-8"/>
+                </g>
+              </svg>
+            </div>
+            <div class="room-info">
+              <div class="room-top"><span class="room-emoji">🎬</span><span class="room-name">스튜디오 &amp; 아트실</span><span class="room-open">열기 →</span></div>
+              <span class="room-desc">숏츠 영상 제작·폰/패드 배경화면 디자인</span>
+            </div>
+          </article>
+
+          <article class="room reveal" data-dept="ateez" tabindex="0" role="button" aria-label="에이티즈 덕질·직캠팀 자세히 보기">
+            <div class="room-scene">
+              <span class="room-live"><i class="dot"></i>가동 중</span>
+              <svg class="scene" viewBox="0 0 340 190" aria-hidden="true">
+                <rect class="rm-floor" x="0" y="150" width="340" height="40"/>
+                <g class="s-poster">
+                  <rect x="22" y="16" width="78" height="96" rx="9"/>
+                  <path class="hp" d="M61 92 C61 92 39 79 39 62 A11 11 0 0 1 61 55 A11 11 0 0 1 83 62 C83 79 61 92 61 92 Z"/>
+                </g>
+                <g class="hearts">
+                  <path class="h1" d="M258 44 c0-4 -6-5 -7-1 c-1 3 4 6 7 9 c3-3 8-6 7-9 c-1-4 -7-3 -7 1 Z"/>
+                  <path class="h2" d="M286 78 c0-4 -6-5 -7-1 c-1 3 4 6 7 9 c3-3 8-6 7-9 c-1-4 -7-3 -7 1 Z"/>
+                  <path class="h3" d="M240 100 c0-4 -6-5 -7-1 c-1 3 4 6 7 9 c3-3 8-6 7-9 c-1-4 -7-3 -7 1 Z"/>
+                </g>
+                <use class="char" href="#j" x="112" y="52" width="118" height="118"/>
+                <g class="s-cam">
+                  <rect x="150" y="104" width="46" height="31" rx="8"/>
+                  <rect x="160" y="97" width="13" height="9" rx="3"/>
+                  <circle class="lens" cx="173" cy="120" r="9.5"/>
+                </g>
+                <g class="s-flash">
+                  <circle cx="204" cy="102" r="4.5"/>
+                  <path d="M212 96 l9-7"/>
+                  <path d="M214 110 l11 2"/>
+                  <path d="M206 88 l2-10"/>
+                </g>
+              </svg>
+            </div>
+            <div class="room-info">
+              <div class="room-top"><span class="room-emoji">🖤</span><span class="room-name">에이티즈 덕질·직캠팀</span><span class="room-open">열기 →</span></div>
+              <span class="room-desc">우영 새 직캠·콘서트·티켓팅 일정 관리</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="floor">
+        <div class="floor-head"><span class="floor-num">1F</span><span class="floor-name">사람 만나는 층 · 응대와 물류</span><i></i></div>
+        <div class="rooms">
+          <article class="room reveal" data-dept="mail" tabindex="0" role="button" aria-label="메일·배송 감시실 자세히 보기">
+            <div class="room-scene">
+              <span class="room-live"><i class="dot"></i>가동 중</span>
+              <svg class="scene" viewBox="0 0 340 190" aria-hidden="true">
+                <rect class="rm-floor" x="0" y="150" width="340" height="40"/>
+                <g class="s-screen">
+                  <rect x="22" y="18" width="104" height="66" rx="8"/>
+                  <rect class="ln" x="32" y="30" width="62" height="6" rx="3"/>
+                  <rect class="ln2" x="32" y="44" width="82" height="6" rx="3"/>
+                  <rect class="ln" x="32" y="58" width="46" height="6" rx="3"/>
+                </g>
+                <g class="s-screen">
+                  <rect x="138" y="18" width="104" height="66" rx="8"/>
+                  <rect class="ln2" x="148" y="30" width="44" height="6" rx="3"/>
+                  <rect class="ln" x="148" y="44" width="76" height="6" rx="3"/>
+                  <rect class="ln" x="148" y="58" width="58" height="6" rx="3"/>
+                </g>
+                <circle class="s-alert" cx="300" cy="34" r="9"/>
+                <use class="char" href="#j" x="186" y="58" width="106" height="106"/>
+                <g class="s-conv">
+                  <rect class="belt" x="0" y="158" width="340" height="11"/>
+                  <circle class="roller" cx="40" cy="163" r="5"/>
+                  <circle class="roller" cx="140" cy="163" r="5"/>
+                  <circle class="roller" cx="240" cy="163" r="5"/>
+                  <g class="s-box"><rect x="18" y="126" width="44" height="33" rx="5"/><path class="tape" d="M40 126 v33"/></g>
+                </g>
+              </svg>
+            </div>
+            <div class="room-info">
+              <div class="room-top"><span class="room-emoji">📦</span><span class="room-name">메일·배송 감시실</span><span class="room-open">열기 →</span></div>
+              <span class="room-desc">택배 도착·중요 알림·리콜 체크</span>
+            </div>
+          </article>
+
+          <article class="room reveal" data-dept="front" tabindex="0" role="button" aria-label="프론트 데스크 자세히 보기">
+            <div class="room-scene">
+              <span class="room-live"><i class="dot"></i>가동 중</span>
+              <svg class="scene" viewBox="0 0 340 190" aria-hidden="true">
+                <rect class="rm-floor" x="0" y="150" width="340" height="40"/>
+                <g class="s-bubbles">
+                  <rect class="bb1" x="224" y="26" width="86" height="36" rx="15"/>
+                  <circle cx="248" cy="44" r="3.4"/><circle cx="262" cy="44" r="3.4"/><circle cx="276" cy="44" r="3.4"/>
+                  <rect class="bb2" x="240" y="76" width="58" height="28" rx="13"/>
+                  <circle cx="256" cy="90" r="3"/><circle cx="269" cy="90" r="3"/>
+                </g>
+                <use class="char" href="#j" x="108" y="42" width="118" height="118"/>
+                <g class="s-counter">
+                  <rect x="52" y="132" width="228" height="36" rx="10"/>
+                  <rect class="top" x="52" y="132" width="228" height="8" rx="4"/>
+                </g>
+                <g class="s-bell">
+                  <path d="M87 132 a13 13 0 0 1 26 0 z"/>
+                  <rect x="84" y="129" width="32" height="5" rx="2.5"/>
+                  <circle cx="100" cy="118" r="3"/>
+                </g>
+              </svg>
+            </div>
+            <div class="room-info">
+              <div class="room-top"><span class="room-emoji">💬</span><span class="room-name">프론트 데스크</span><span class="room-open">열기 →</span></div>
+              <span class="room-desc">언제든 말 걸면 바로 답하는 소통 창구</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="rules">
+      <div class="rule reveal"><b><i>🕖</i>아침은 브리핑으로</b><p>문을 열면 제일 먼저 오늘 날씨와 일정을 확인합니다. 우산 챙길지도 같이 알려드려요.</p></div>
+      <div class="rule reveal"><b><i>🎯</i>놓치는 건 싫어서</b><p>택배, 알림, 티켓팅, 숙제 마감까지. 조용히 지켜보다가 때가 되면 먼저 말을 겁니다.</p></div>
+      <div class="rule reveal"><b><i>🍪</i>간식은 힘의 원천</b><p>응원 버튼을 누르면 부서마다 환호성이 터집니다. 회사 운영에 꽤 중요한 예산입니다.</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="sign">종현 컴퍼니 · Jonghyun Co.</p>
+    <p>비서 종현이가 하루를 부지런히 보내는 모습을 담은 콘셉트 페이지입니다. 등장하는 부서와 업무는 모두 재미를 위한 설정이에요.</p>
+    <p style="margin-top:8px">Made with 🩷 &nbsp;·&nbsp; © 2026 Jonghyun Co.</p>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" aria-hidden="true">
+  <button class="panel-close" id="panelClose" type="button" aria-label="닫기">✕</button>
+  <div id="panelBody"></div>
+</aside>
+
+<div class="meeting" id="meeting" hidden>
+  <div class="meeting-card" role="dialog" aria-modal="true" aria-labelledby="meetingTitle">
+    <div class="meeting-head">
+      <span class="badge"><i class="dot"></i>회의 중</span>
+      <span class="meet-timer" id="meetTimer">00:00</span>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost" id="meetEnd" type="button">회의 마치기</button>
+    </div>
+    <h2 id="meetingTitle">📣 전체 회의 소집!</h2>
+    <p class="meeting-sub">여섯 부서가 한자리에 모였습니다.</p>
+    <div class="meeting-table" id="meetingTable"></div>
+    <p class="meeting-bubble" id="meetBubble">회의를 시작합니다.</p>
+    <p class="meeting-resolve">결의문: 사장님의 하루를 조금 더 가볍게 만들기로 했습니다.</p>
+    <div class="meeting-foot">
+      <button class="btn btn-snack" id="meetSnack" type="button">🍪 회의 간식 주기</button>
+      <button class="btn btn-meet" id="meetClose" type="button">회의록 저장하고 끝내기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  var DEPTS = {
+    morning: {
+      emoji: "☀️", name: "모닝 브리핑실", badge: "오늘 날씨 확인 중",
+      wall: ["#fff6e6", "#ffe9c9"],
+      desc: "하루를 시작하기 전에 오늘의 날씨와 미세먼지, 챙겨야 할 일정을 한 장으로 정리하는 방입니다. 우산이 필요한지, 겉옷을 챙길지까지 미리 판단해서 알려드려요.",
+      tasks: ["오늘 기온·날씨·미세먼지 확인", "우산·겉옷 필요 여부 판단", "오늘 일정과 준비물 한 장 정리", "어젯밤 놓친 알림 점검"],
+      now: ["창밖 하늘을 살펴보는 중", "미세먼지 수치를 확인하는 중", "브리핑 카드 마지막 줄을 고치는 중"]
+    },
+    study: {
+      emoji: "📚", name: "숙제·자료 연구실", badge: "문제 풀이 중",
+      wall: ["#eaf3ff", "#d8e7ff"],
+      desc: "모르는 문제를 함께 풀고, 발표 자료와 조사 내용을 정리하는 방입니다. 답만 알려주는 대신 한 단계씩 같이 풀어 갑니다.",
+      tasks: ["수학 문제 단계별 풀이", "발표 대본과 자료 조사", "영어 단어·문법 정리", "수행평가 일정 역산"],
+      now: ["연습장에 풀이를 쓰는 중", "자료를 한 줄씩 읽는 중", "답을 다시 검산하는 중"]
+    },
+    studio: {
+      emoji: "🎬", name: "스튜디오 & 아트실", badge: "배경화면 작업 중",
+      wall: ["#f4edff", "#e6d9ff"],
+      desc: "짧은 영상과 이미지를 만드는 방입니다. 숏츠 편집과 자막, 휴대폰·태블릿 배경화면, 발표용 PPT까지 직접 만들고 다듬어요.",
+      tasks: ["숏츠 편집·자막·썸네일 제작", "휴대폰·태블릿 배경화면 디자인", "발표용 PPT·문서 제작", "사진 보정과 크기 맞추기"],
+      now: ["배경화면 색을 고르는 중", "자막 타이밍을 맞추는 중", "썸네일 글자를 배치하는 중"]
+    },
+    ateez: {
+      emoji: "🖤", name: "에이티즈 덕질·직캠팀", badge: "새 직캠 찾는 중",
+      wall: ["#3d2247", "#5a2a52"],
+      desc: "좋아하는 무대를 놓치지 않도록 새 직캠과 콘서트 소식, 티켓팅 일정을 챙기는 방입니다. 무대 의상과 헤어가 바뀐 것도 조용히 기록해 둡니다.",
+      tasks: ["새 직캠·풀캠 업로드 확인", "콘서트·팬미팅 일정 정리", "티켓팅 오픈 시간 미리 알림", "무대·의상·헤어 변화 기록"],
+      now: ["새 직캠을 찾아보는 중", "티켓팅 날짜를 표시하는 중", "무대 사진을 정리하는 중"]
+    },
+    mail: {
+      emoji: "📦", name: "메일·배송 감시실", badge: "배송 조회 중",
+      wall: ["#e9fbf5", "#d3f2e7"],
+      desc: "택배가 어디까지 왔는지, 꼭 봐야 할 메일이 무엇인지 지켜보는 방입니다. 광고 메일은 걸러 내고, 도착·리콜·결제 예정처럼 놓치면 곤란한 것만 골라 알려드려요.",
+      tasks: ["택배 배송 상태 추적과 도착 알림", "메일함에서 꼭 볼 알림 골라내기", "리콜·환불·청구 내역 확인", "정기 결제 예정일 점검"],
+      now: ["택배 위치를 확인하는 중", "안 읽은 메일을 훑는 중", "결제 예정 내역을 세는 중"]
+    },
+    front: {
+      emoji: "💬", name: "프론트 데스크", badge: "응대 대기 중",
+      wall: ["#fff2f8", "#ffdcec"],
+      desc: "언제 말을 걸어도 바로 받는 창구입니다. 궁금한 것, 심부름, 잊으면 안 되는 일까지 모두 이 데스크에서 시작해요.",
+      tasks: ["궁금한 것 바로 답하기", "날씨·일정·길찾기 조회", "예약·주문 같은 심부름 진행", "잊으면 안 되는 일 미리 알려주기"],
+      now: ["벨을 닦으며 기다리는 중", "메모를 정리하는 중", "들어온 질문을 확인하는 중"]
+    }
+  };
+
+  /* ---------- saved snack count ---------- */
+  var KEY = "jc-snacks";
+  function getSnacks(){ try { return parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+  function setSnacks(v){ try { localStorage.setItem(KEY, String(v)); } catch (e) {} }
+
+  /* ---------- clock + live status ---------- */
+  function kstParts(){
+    try {
+      var f = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false });
+      return f.format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+    }
+  }
+  var statusEl = $("#statusText"), clockEl = $("#clock");
+  function tick(){
+    var t = kstParts();
+    var h = parseInt(t.slice(0, 2), 10);
+    var label;
+    if (h >= 5 && h < 8) label = "아침 준비 중";
+    else if (h >= 8 && h < 12) label = "오전 근무 중";
+    else if (h >= 12 && h < 13) label = "점심 간식 중";
+    else if (h >= 13 && h < 18) label = "오후 근무 중";
+    else if (h >= 18 && h < 22) label = "저녁 작업 중";
+    else label = "야간 당직 중";
+    if (clockEl) clockEl.textContent = t;
+    if (statusEl) statusEl.textContent = label;
+  }
+  tick();
+  setInterval(tick, 20000);
+
+  /* ---------- ticker: duplicate for seamless loop ---------- */
+  var track = $("#tickerTrack");
+  if (track) track.innerHTML += track.innerHTML;
+
+  /* ---------- toast ---------- */
+  var toasts = $("#toasts");
+  function toast(msg){
+    if (!toasts) return;
+    var el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    toasts.appendChild(el);
+    setTimeout(function(){ el.classList.add("out"); }, 2900);
+    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 3300);
+  }
+
+  /* ---------- snacks ---------- */
+  var snackCount = getSnacks();
+  var countEls = [$("#snackCount"), $("#statSnack")];
+  function renderSnacks(){
+    countEls.forEach(function(el){ if (el) el.textContent = snackCount; });
+  }
+  renderSnacks();
+
+  var SNACK_MSG = [
+    "🍪 종현이: 앗, 감사합니다! 힘이 납니다.",
+    "🍪 간식 도착! 스튜디오에서 환호성이 들립니다.",
+    "🍪 쿠키 한 입 먹고 두 배로 빨라졌습니다.",
+    "🍪 간식 창고 재고가 늘었습니다. 회사가 안정적입니다.",
+    "🍪 모닝 브리핑실이 오늘 하루를 더 자신 있게 시작합니다.",
+    "🍪 종현이가 쿠키를 들고 부서를 돌고 있습니다."
+  ];
+  function fallCookies(n){
+    for (var i = 0; i < n; i++){
+      (function(i){
+        setTimeout(function(){
+          var c = document.createElement("span");
+          c.className = "cookie";
+          c.textContent = Math.random() > .75 ? "🍬" : "🍪";
+          c.style.left = (8 + Math.random() * 84) + "vw";
+          c.style.fontSize = (18 + Math.random() * 14) + "px";
+          c.style.animationDuration = (1.5 + Math.random() * 1.1) + "s";
+          document.body.appendChild(c);
+          setTimeout(function(){ if (c.parentNode) c.parentNode.removeChild(c); }, 2800);
+        }, i * 110);
+      })(i);
+    }
+  }
+  function cheer(){
+    var rooms = $$(".room");
+    if (!rooms.length) return;
+    var pick = rooms[Math.floor(Math.random() * rooms.length)];
+    var ch = pick.querySelector(".char");
+    if (!ch) return;
+    ch.classList.add("cheer");
+    setTimeout(function(){ ch.classList.remove("cheer"); }, 2000);
+  }
+  function giveSnack(n){
+    n = n || 1;
+    snackCount += n;
+    setSnacks(snackCount);
+    renderSnacks();
+    fallCookies(n + 4);
+    cheer();
+    toast(SNACK_MSG[Math.floor(Math.random() * SNACK_MSG.length)]);
+    if (snackCount % 5 === 0) {
+      setTimeout(function(){ toast("🎉 간식 " + snackCount + "개 돌파! 전 부서가 잠깐 춤을 췄습니다."); }, 900);
+    }
+  }
+  ["#snackBtn", "#snackBtn2"].forEach(function(sel){
+    var b = $(sel);
+    if (b) b.addEventListener("click", function(){ giveSnack(1); });
+  });
+
+  /* ---------- panel ---------- */
+  var panel = $("#panel"), panelBody = $("#panelBody"), scrim = $("#scrim"), panelClose = $("#panelClose");
+  var nowTimer = null, lastFocus = null;
+
+  function openPanel(key){
+    var d = DEPTS[key];
+    if (!d || !panel) return;
+    lastFocus = document.activeElement;
+    panel.style.setProperty("--w1", d.wall[0]);
+    panel.style.setProperty("--w2", d.wall[1]);
+    panelBody.innerHTML =
+      '<div class="p-head">' +
+        '<span class="p-emoji">' + d.emoji + '</span>' +
+        '<h2 id="panelTitle">' + d.name + '</h2>' +
+        '<div class="p-live"><i class="dot"></i>가동 중 · ' + d.badge + '</div>' +
+      '</div>' +
+      '<div class="p-content">' +
+        '<p class="p-desc">' + d.desc + '</p>' +
+        '<div class="p-sec"><h3>지금 하는 일</h3>' +
+          '<div class="p-now"><span id="pNow">' + d.now[0] + '</span>' +
+          '<span class="typing"><i></i><i></i><i></i></span></div></div>' +
+        '<div class="p-sec"><h3>대표 업무</h3><ul class="p-tasks">' +
+          d.tasks.map(function(t){ return '<li><span class="tick">✓</span><span>' + t + '</span></li>'; }).join("") +
+        '</ul></div>' +
+        '<div class="p-actions">' +
+          '<button class="btn btn-snack" id="pSnack" type="button">🍪 이 부서에 간식</button>' +
+          '<button class="btn btn-ghost" id="pClose2" type="button">닫기</button>' +
+        '</div>' +
+        '<p class="p-note">방을 닫아도 종현이는 계속 일하고 있어요.</p>' +
+      '</div>';
+
+    panel.classList.add("show");
+    panel.setAttribute("aria-hidden", "false");
+    scrim.classList.add("show");
+    panel.scrollTop = 0;
+
+    var i = 0;
+    clearInterval(nowTimer);
+    nowTimer = setInterval(function(){
+      i = (i + 1) % d.now.length;
+      var el = $("#pNow");
+      if (el) el.textContent = d.now[i];
+    }, 3200);
+
+    var pSnack = $("#pSnack");
+    if (pSnack) pSnack.addEventListener("click", function(){ giveSnack(1); closePanel(); });
+    var pClose2 = $("#pClose2");
+    if (pClose2) pClose2.addEventListener("click", closePanel);
+    if (panelClose) panelClose.focus();
+  }
+  function closePanel(){
+    if (!panel) return;
+    panel.classList.remove("show");
+    panel.setAttribute("aria-hidden", "true");
+    scrim.classList.remove("show");
+    clearInterval(nowTimer);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $$(".room").forEach(function(room){
+    var key = room.getAttribute("data-dept");
+    room.addEventListener("click", function(){ openPanel(key); });
+    room.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openPanel(key); }
+    });
+  });
+  if (scrim) scrim.addEventListener("click", closePanel);
+  if (panelClose) panelClose.addEventListener("click", closePanel);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ closePanel(); closeMeeting(); }
+  });
+
+  /* ---------- meeting ---------- */
+  var meeting = $("#meeting"), table = $("#meetingTable"), bubble = $("#meetBubble"), timerEl = $("#meetTimer");
+  var meetTimer = null, bubbleTimer = null, meetStart = 0, meetIdx = 0;
+  var MEET_LINES = [
+    ["모닝 브리핑실", "내일 아침 브리핑은 6시 40분에 올리겠습니다."],
+    ["숙제·자료 연구실", "오늘 나온 문제는 전부 검산까지 끝냈습니다."],
+    ["스튜디오 &amp; 아트실", "배경화면 3종은 오늘 안에 마무리합니다."],
+    ["에이티즈 덕질·직캠팀", "새 직캠 알림은 제가 실시간으로 보겠습니다."],
+    ["메일·배송 감시실", "택배는 내일 오전 도착 예정입니다. 알림 걸어뒀어요."],
+    ["프론트 데스크", "새로 들어온 메모 3건, 회의 끝나고 바로 처리합니다."],
+    ["전원", "오늘도 하나도 놓치지 않겠습니다!"]
+  ];
+  function buildTable(){
+    if (!table) return;
+    var html = "";
+    Object.keys(DEPTS).forEach(function(k){
+      var d = DEPTS[k];
+      html += '<div class="mini"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#j"/></svg>' +
+              '<em>' + d.emoji + '</em><small>' + d.name.split(" ")[0] + '</small></div>';
+    });
+    table.innerHTML = html;
+  }
+  function openMeeting(){
+    if (!meeting) return;
+    lastFocus = document.activeElement;
+    buildTable();
+    meeting.hidden = false;
+    meetStart = Date.now();
+    meetIdx = 0;
+    if (bubble) bubble.innerHTML = '<b>' + MEET_LINES[0][0] + '</b> · ' + MEET_LINES[0][1];
+    clearInterval(meetTimer); clearInterval(bubbleTimer);
+    meetTimer = setInterval(function(){
+      var s = Math.floor((Date.now() - meetStart) / 1000);
+      if (timerEl) timerEl.textContent = ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2);
+    }, 500);
+    bubbleTimer = setInterval(function(){
+      meetIdx = (meetIdx + 1) % MEET_LINES.length;
+      if (bubble){
+        bubble.innerHTML = '<b>' + MEET_LINES[meetIdx][0] + '</b> · ' + MEET_LINES[meetIdx][1];
+        bubble.style.animation = "none";
+        void bubble.offsetWidth;
+        bubble.style.animation = "";
+      }
+    }, 2600);
+    var end = $("#meetEnd"); if (end) end.focus();
+  }
+  function closeMeeting(quiet){
+    if (!meeting || meeting.hidden) return;
+    meeting.hidden = true;
+    clearInterval(meetTimer); clearInterval(bubbleTimer);
+    if (!quiet) toast("📝 회의록 저장 완료. 부서들이 각자 자리로 돌아갔습니다.");
+  }
+  ["#meetBtn", "#meetBtn2"].forEach(function(sel){
+    var b = $(sel);
+    if (b) b.addEventListener("click", openMeeting);
+  });
+  var meetClose = $("#meetClose"), meetEnd = $("#meetEnd"), meetSnack = $("#meetSnack");
+  if (meetClose) meetClose.addEventListener("click", function(){ closeMeeting(); });
+  if (meetEnd) meetEnd.addEventListener("click", function(){ closeMeeting(); });
+  if (meetSnack) meetSnack.addEventListener("click", function(){ giveSnack(2); });
+  if (meeting) meeting.addEventListener("click", function(e){ if (e.target === meeting) closeMeeting(); });
+
+  /* ---------- reveal on scroll ---------- */
+  var items = $$(".reveal");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function(el, i){ el.style.transitionDelay = (i % 4) * 60 + "ms"; io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* first greeting */
+  setTimeout(function(){
+    if (getSnacks() === 0) toast("👋 어서 오세요. 종현 컴퍼니는 지금도 가동 중입니다.");
+  }, 900);
+})();
+</script>
+</body>
+</html>
