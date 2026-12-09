@@ -287,32 +287,103 @@ button{font-family:inherit}
 .room[data-dept="study"] .room-chief{background:#e7f0ff;color:#1e5cb3;border-color:rgba(59,130,246,.2)}
 .room[data-dept="front"] .room-chief{background:#ffeaf3;color:#c2377a;border-color:rgba(232,57,127,.18)}
 
-/* ---------- meeting ---------- */
-.meeting{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(43,27,38,.58);backdrop-filter:blur(6px)}
+/* ---------- meeting: 긴 회의 테이블 ---------- */
+.meeting{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:10px;background:rgba(43,27,38,.58);backdrop-filter:blur(6px)}
 .meeting[hidden]{display:none}
-.meeting-card{width:min(560px,100%);background:#fffafc;border-radius:28px;padding:clamp(16px,3vw,22px);border:2px solid var(--pink-soft);box-shadow:0 40px 80px -40px rgba(0,0,0,.65);animation:popIn .3s cubic-bezier(.4,0,.2,1);max-height:92vh;overflow:auto}
-.meeting-head{display:flex;align-items:center;gap:9px}
-.meeting-head .badge{background:#ffe9f2;border-color:#ffc2da;color:#c2377a}
-.meeting-head .badge .dot{background:#ff5c9a}
-.meeting-head .badge .dot::after{border-color:#ff5c9a}
-.meet-timer{font-variant-numeric:tabular-nums;font-size:12px;font-weight:900;color:var(--ink-mute);letter-spacing:.04em}
-.meeting-card h2{font-size:clamp(19px,4vw,24px);letter-spacing:-.03em;margin:12px 0 4px;font-weight:900}
-.meeting-sub{font-size:12.5px;color:var(--ink-mute);font-weight:700}
-.meeting-table{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:linear-gradient(180deg,#fff,#ffeef6);border-radius:18px;padding:12px 8px 8px;border:1px solid var(--pink-line);margin-top:14px}
-.mini{display:flex;flex-direction:column;align-items:center;gap:2px}
-.mini svg{width:100%;height:auto;max-width:52px;animation:charBob 1.6s ease-in-out infinite;transform-origin:50% 100%}
-.mini:nth-child(2) svg{animation-delay:.18s}
-.mini:nth-child(3) svg{animation-delay:.36s}
-.mini:nth-child(4) svg{animation-delay:.54s}
-.mini:nth-child(5) svg{animation-delay:.72s}
-.mini:nth-child(6) svg{animation-delay:.9s}
-.mini em{font-style:normal;font-size:13px;line-height:1}
-.mini small{font-size:8.5px;color:var(--ink-mute);font-weight:800;white-space:nowrap;text-align:center;letter-spacing:-.02em}
-.meeting-bubble{min-height:56px;background:#fff;border:2px solid #ffd0e2;border-radius:16px;padding:12px 14px;font-weight:800;color:#8a3f68;font-size:13.5px;margin-top:12px;line-height:1.5;animation:popIn .25s ease}
-.meeting-bubble b{color:var(--pink-deep)}
-.meeting-resolve{margin-top:12px;font-size:11.5px;color:var(--ink-mute);font-weight:800;text-align:center;background:#fff3f8;border-radius:12px;padding:9px 12px}
-.meeting-foot{display:flex;gap:9px;margin-top:14px}
-.meeting-foot .btn{flex:1;justify-content:center;padding:12px}
+.meeting-card{width:min(880px,100%);max-height:94vh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fffafc;border-radius:26px;padding:clamp(12px,2.4vw,20px);border:2px solid var(--pink-soft);box-shadow:0 40px 80px -40px rgba(0,0,0,.65);animation:popIn .3s cubic-bezier(.4,0,.2,1)}
+.mtg-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mtg-head .badge{background:#ffe9f2;border-color:#ffc2da;color:#c2377a}
+.mtg-head .badge .dot{background:#ff5c9a}
+.mtg-head .badge .dot::after{border-color:#ff5c9a}
+.mtg-head .btn{padding:7px 12px;font-size:12.5px}
+.mtg-timer{font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:900;color:#a8809a;letter-spacing:.06em;background:#fff;border:1px solid var(--pink-line);border-radius:999px;padding:4px 9px}
+.mtg-title{font-size:clamp(17px,3.4vw,23px);letter-spacing:-.03em;margin:9px 0 3px;font-weight:900}
+.mtg-sub{font-size:11.8px;color:var(--ink-mute);font-weight:700;line-height:1.5}
+
+/* 회의 장면 */
+.mtg-scene{position:relative;margin-top:10px;padding:clamp(12px,2.4vw,18px) clamp(4px,1.2vw,10px) clamp(10px,2vw,16px);border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%,#fff 0%,#fff3f9 48%,#ffe6f1 100%);
+  border:1px solid var(--pink-line);box-shadow:inset 0 1px 0 #fff,0 20px 40px -34px rgba(232,57,127,.9)}
+.mtg-scene::before{content:"";position:absolute;left:50%;top:-36%;width:76%;height:80%;transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,214,107,.22),transparent 70%);pointer-events:none}
+.mtg-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2px,.8vw,10px);z-index:2}
+.mtg-row.back{align-items:end}
+.mtg-row.front{align-items:start;margin-top:clamp(2px,.8vw,6px)}
+
+/* 실장 자리 */
+.mtg-seat{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;max-width:150px;justify-self:center;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mtg-seat:focus-visible{outline:none}
+.mtg-seat:focus-visible .mtg-ava{outline:3px solid #ff9dc2;outline-offset:3px}
+.mtg-ava{position:relative;display:grid;place-items:center;width:clamp(46px,11.5vw,78px);height:clamp(50px,12.5vw,84px);border-radius:34%;border:2.5px solid #fff;
+  background:radial-gradient(120% 120% at 30% 6%,#fff,var(--cc-soft,#ffd0e2));box-shadow:0 10px 18px -14px rgba(43,27,38,.9);
+  transition:transform .2s ease,box-shadow .2s ease}
+.mtg-ava svg{width:96%;height:96%;display:block;overflow:visible;animation:chiefBob 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.mtg-nm{position:relative;z-index:3;display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:#fff;border:1px solid var(--cc-soft,#ffd0e2);
+  font-size:clamp(8px,2vw,10.5px);font-weight:900;color:var(--cc-ink,#c2377a);letter-spacing:-.03em;white-space:nowrap;line-height:1.5;
+  box-shadow:0 4px 10px -8px rgba(43,27,38,.8);transition:background .2s,color .2s,transform .2s}
+.mtg-seat:hover .mtg-ava{transform:translateY(-2px)}
+.mtg-seat.on .mtg-ava{transform:translateY(-6px) scale(1.07);box-shadow:0 0 0 3px var(--cc,#ff5c9a),0 16px 26px -14px rgba(232,57,127,.9)}
+.mtg-seat.on .mtg-ava svg{animation:seatHop .9s ease-in-out infinite}
+.mtg-seat.on .mtg-ava::after{content:"";position:absolute;inset:-7px;border-radius:inherit;border:2px solid var(--cc,#ff5c9a);opacity:0;animation:seatRing 1.9s ease-out infinite}
+.mtg-seat.on .mtg-nm{background:var(--cc,#ff5c9a);color:#fff;border-color:transparent;transform:translateY(-2px)}
+
+/* 긴 회의 테이블 */
+.mtg-table{position:relative;z-index:1;margin:clamp(2px,1vw,8px) clamp(4px,2vw,20px);padding:clamp(8px,1.8vw,14px) clamp(7px,1.8vw,14px);min-height:clamp(92px,20vw,116px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:16px;border:2px solid #ffc0d8;
+  background:linear-gradient(180deg,#fffdfe 0%,#fff2f8 44%,#ffd9e9 100%);
+  box-shadow:0 22px 30px -24px rgba(232,57,127,.9),inset 0 2px 0 #fff,inset 0 -12px 20px -14px rgba(232,57,127,.4)}
+.mtg-table::before{content:"";position:absolute;inset:5px;border-radius:11px;border:1.5px dashed rgba(232,57,127,.16);pointer-events:none}
+.mtg-plate{position:absolute;left:9px;top:6px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.8);font-size:8.5px;font-weight:900;letter-spacing:.03em;color:#c98dac;pointer-events:none;white-space:nowrap}
+.mtg-cup{position:absolute;right:13px;bottom:9px;width:15px;height:12px;border-radius:3px 3px 8px 8px;background:#fff;border:2px solid #ffb3d1;pointer-events:none;opacity:.85}
+.mtg-cup i{position:absolute;right:-7px;top:1px;width:6px;height:7px;border:2px solid #ffb3d1;border-left:0;border-radius:0 5px 5px 0}
+
+/* 말풍선 (테이블 위, 발언자 자리 쪽으로 꼬리) */
+.mtg-bubble{position:relative;z-index:5;display:block;width:max-content;max-width:100%;margin:0;padding:7px 10px 8px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  background:#fff;border:2.5px solid var(--cc,#ff5c9a);border-radius:15px;box-shadow:0 14px 24px -18px rgba(43,27,38,.95);
+  transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.mtg-bubble:focus-visible{outline:3px solid #ff9dc2;outline-offset:2px}
+.mtg-tail{position:absolute;left:50%;width:12px;height:12px;background:#fff;border:2.5px solid var(--cc,#ff5c9a);transform:translateX(-50%) rotate(45deg);transition:left .32s cubic-bezier(.4,0,.2,1)}
+.mtg-bubble.up .mtg-tail{top:-8px;border-right:0;border-bottom:0;border-radius:4px 0 0 0}
+.mtg-bubble.down .mtg-tail{bottom:-8px;border-left:0;border-top:0;border-radius:0 0 4px 0}
+.mtg-who{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:900;letter-spacing:.1em;color:#b2447b;line-height:1.4}
+.mtg-who i{flex:none;width:5px;height:5px;border-radius:50%;background:var(--cc,#ff5c9a)}
+.mtg-who em{font-style:normal;font-size:8.5px;letter-spacing:.02em;color:#a8809a;font-weight:900}
+.mtg-txt{display:block;margin-top:2px;font-size:clamp(11.5px,2.9vw,13.5px);font-weight:800;line-height:1.55;color:#3b2430;letter-spacing:-.01em;animation:lineIn .3s both}
+.mtg-txt b{color:var(--cc-ink,#c2377a);background:linear-gradient(transparent 62%,rgba(255,192,218,.6) 62%);padding:0 1px;border-radius:3px}
+
+/* 진행 컨트롤 */
+.mtg-ctl{display:flex;align-items:center;gap:6px;margin-top:10px}
+.mtg-ctl .btn{padding:7px 10px;font-size:12px;min-width:34px;justify-content:center}
+.mtg-dots{display:flex;flex:1;min-width:0;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.mtg-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#ffd0e2;cursor:pointer;transition:transform .2s,background .2s}
+.mtg-dot.on{background:var(--pink-deep);transform:scale(1.5)}
+.mtg-dot:focus-visible{outline:2px solid #ff9dc2;outline-offset:2px}
+
+/* 회의록 요약 */
+.mtg-minutes{margin-top:11px;background:#fff;border:1.5px dashed #ffc2da;border-radius:16px;padding:10px 12px 11px}
+.mtg-minutes h3{font-size:9.5px;letter-spacing:.16em;color:#b2447b;font-weight:900}
+.mtg-minutes ul{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin-top:6px}
+.mtg-minutes li{list-style:none;display:flex;gap:6px;align-items:baseline;font-size:11.5px;font-weight:700;color:#5a4050;line-height:1.45;min-width:0}
+.mtg-minutes li b{flex:none;font-size:9.5px;font-weight:900;color:#c2377a;background:#ffeaf3;border-radius:6px;padding:1px 5px}
+.mtg-minutes li span{min-width:0}
+.mtg-resolve{margin-top:7px;font-size:10.5px;font-weight:800;color:#a8809a;letter-spacing:-.01em;line-height:1.5}
+.mtg-foot{display:flex;gap:8px;margin-top:12px}
+.mtg-foot .btn{flex:1;justify-content:center;padding:11px 10px;font-size:13px}
+
+@media(max-width:640px){
+  .mtg-minutes ul{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .mtg-plate,.mtg-cup{display:none}
+  .mtg-title{font-size:16.5px}
+  .mtg-head .btn{padding:6px 10px;font-size:11.5px}
+  .mtg-ctl .btn{padding:6px 8px;font-size:11.5px;min-width:30px}
+  .mtg-dot{width:6px;height:6px}
+  .mtg-table{margin-left:2px;margin-right:2px}
+}
+@keyframes seatHop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-6px) rotate(-3deg)}70%{transform:translateY(-1px) rotate(2deg)}}
+@keyframes seatRing{0%{opacity:.45;transform:scale(.92)}70%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
 
 /* ---------- toasts / cookies ---------- */
 .toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,430px)}
@@ -671,18 +742,43 @@ button{font-family:inherit}
 
 <div class="meeting" id="meeting" hidden>
   <div class="meeting-card" role="dialog" aria-modal="true" aria-labelledby="meetingTitle">
-    <div class="meeting-head">
+    <div class="mtg-head">
       <span class="badge"><i class="dot"></i>회의 중</span>
-      <span class="meet-timer" id="meetTimer">00:00</span>
+      <span class="mtg-timer" id="meetTimer">00:00</span>
       <span class="spacer"></span>
       <button class="btn btn-ghost" id="meetEnd" type="button">회의 마치기</button>
     </div>
-    <h2 id="meetingTitle">📣 전체 회의 소집!</h2>
-    <p class="meeting-sub">여섯 부서가 한자리에 모였습니다.</p>
-    <div class="meeting-table" id="meetingTable"></div>
-    <p class="meeting-bubble" id="meetBubble">회의를 시작합니다.</p>
-    <p class="meeting-resolve">결의문: 사장님의 하루를 조금 더 가볍게 만들기로 했습니다.</p>
-    <div class="meeting-foot">
+    <h2 class="mtg-title" id="meetingTitle">📣 전체 회의 소집!</h2>
+    <p class="mtg-sub">최고 실장 6명이 긴 회의 테이블에 모였습니다. 말풍선이나 실장을 눌러 발언을 넘겨 보세요.</p>
+
+    <div class="mtg-scene" id="mtgScene">
+      <div class="mtg-row back" id="mtgBack"></div>
+      <div class="mtg-table" id="mtgTable">
+        <span class="mtg-plate">2026.12.09 수요일 · 전체 회의</span>
+        <span class="mtg-cup" aria-hidden="true"><i></i></span>
+        <button class="mtg-bubble" id="mtgBubble" type="button" aria-label="다음 발언 보기">
+          <span class="mtg-tail" id="mtgTail" aria-hidden="true"></span>
+          <span class="mtg-who" id="mtgWho" aria-live="polite"></span>
+          <span class="mtg-txt" id="mtgTxt"></span>
+        </button>
+      </div>
+      <div class="mtg-row front" id="mtgFront"></div>
+    </div>
+
+    <div class="mtg-ctl">
+      <button class="btn btn-ghost" id="mtgPrev" type="button" aria-label="이전 발언 보기">◀</button>
+      <div class="mtg-dots" id="mtgDots" role="group" aria-label="회의 발언 순서"></div>
+      <button class="btn btn-ghost" id="mtgNext" type="button" aria-label="다음 발언 보기">▶</button>
+      <button class="btn btn-ghost" id="mtgAuto" type="button" aria-pressed="true">⏸ 자동</button>
+    </div>
+
+    <div class="mtg-minutes">
+      <h3>오늘의 회의록 요약</h3>
+      <ul id="mtgMin"></ul>
+      <p class="mtg-resolve">결의문: 사장님의 하루를 조금 더 가볍게 만들기로 했습니다.</p>
+    </div>
+
+    <div class="mtg-foot">
       <button class="btn btn-snack" id="meetSnack" type="button">🍪 회의 간식 주기</button>
       <button class="btn btn-meet" id="meetClose" type="button">회의록 저장하고 끝내기</button>
     </div>
@@ -1072,58 +1168,177 @@ button{font-family:inherit}
     if (e.key === "Escape"){ closePanel(); closeMeeting(); }
   });
 
-  /* ---------- meeting ---------- */
-  var meeting = $("#meeting"), table = $("#meetingTable"), bubble = $("#meetBubble"), timerEl = $("#meetTimer");
-  var meetTimer = null, bubbleTimer = null, meetStart = 0, meetIdx = 0;
-  var MEET_LINES = [
-    ["해님 실장", "오늘은 낮까지 이슬비입니다. 비는 저녁 6시쯤 그칩니다."],
-    ["연필 실장", "새 숙제는 아직 없습니다. 뭐든 던져 주세요."],
-    ["필름 실장", "종현 컴퍼니 웹 사이트, 오늘 정식으로 열었습니다!"],
-    ["까망 실장", "AAA 우영 무대랑 4K 세로캠, 전부 확보했습니다."],
-    ["박스 실장", "무료 음료 쿠폰 확인 완료, 치약 택배도 잘 도착했습니다."],
-    ["핑크 실장", "생일 메모 두 건, 제가 확실히 챙겼습니다."],
-    ["전원", "오늘도 하나도 놓치지 않겠습니다!"]
+  /* ---------- meeting: 긴 회의 테이블 + 말풍선 ---------- */
+  var meeting = $("#meeting"), mtgTable = $("#mtgTable"), mtgBubble = $("#mtgBubble"),
+      mtgWho = $("#mtgWho"), mtgTxt = $("#mtgTxt"), mtgTail = $("#mtgTail"),
+      mtgDots = $("#mtgDots"), timerEl = $("#meetTimer");
+  var meetTimer = null, mtgAutoT = null, meetStart = 0, mtgIdx = 0, mtgAuto = false, mtgBuilt = false;
+
+  var MTG_BACK_KEYS = ["morning", "ateez", "mail"];
+  var MTG_FRONT_KEYS = ["study", "studio", "front"];
+
+  /* 2026-12-09 전체 회의 발언 순서 (설장 6명 + 전원) */
+  var MTG_AGENDA = [
+    { key: "front", tag: "개회", text: "사장님, <b>12월 9일 수요일 전체 회의</b>를 시작할게요. 오늘 안건은 다섯 개, 후딱 끝내고 각자 자리로 돌아갑시다!" },
+    { key: "morning", tag: "날씨·일정", text: "대야동은 낮까지 <b>이슬비</b>, 최고 <b>7°C</b>예요. 비는 저녁 6시에 그치니 우산이랑 겉옷 꼭 챙겨요!" },
+    { key: "ateez", tag: "최애 케어", text: "AAA 우영 <b>'링가 링가'</b> 4K 세로캠 확보 완료! 12월 12일 뮤직뱅크 재팬도 캘린더에 쏙 넣었어요." },
+    { key: "mail", tag: "물류·알림", text: "어머님 생신 <b>스타벅스 무료 음료 쿠폰</b>, 1월 6일까지예요. 치약 택배도 어제 잘 도착했어요!" },
+    { key: "studio", tag: "콘텐츠", text: "종현 컴퍼니 사이트가 오늘 정식 오픈! 이제 회의도 이렇게 <b>긴 테이블</b>에서 열려요." },
+    { key: "study", tag: "학습", text: "새 숙제는 아직 대기 중이에요. 수학이든 조사든 던져 주면 <b>한 단계씩</b> 같이 풀어 줄게요." },
+    { key: "front", tag: "총괄", text: "그럼 제가 생일 메모랑 코딩 로봇, 12월 14일 유성우 알림까지 <b>제가 마무리</b>할게요!" },
+    { key: "all", tag: "결의", text: "오늘도 하나도 놓치지 않겠습니다! 사장님 하루를 <b>조금 더 가볍게</b> 만들어 드릴게요." }
   ];
-  function buildTable(){
-    if (!table) return;
-    var html = "";
-    Object.keys(DEPTS).forEach(function(k){
-      var d = DEPTS[k];
-      html += '<div class="mini"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#j"/></svg>' +
-              '<em>' + d.emoji + '</em><small>' + (CHIEFS[k] ? CHIEFS[k].name : d.name.split(" ")[0]) + '</small></div>';
-    });
-    table.innerHTML = html;
+
+  var MTG_MINUTES = [
+    ["해님", "이슬비·최고 7°C, 우산 필수"],
+    ["까망", "AAA 4K 세로캠, 12/12 뮤직뱅크 재팬"],
+    ["박스", "스타벅스 쿠폰 1/6까지, 치약 도착"],
+    ["필름", "종현 컴퍼니 사이트 정식 오픈"],
+    ["연필", "숙제 대기 중, 뭐든 환영"],
+    ["핑크", "생일 메모 2건, 코딩 로봇 대기"]
+  ];
+
+  function seatHTML(key){
+    var c = CHIEFS[key];
+    return '<button class="mtg-seat" type="button" data-key="' + key + '" style="--cc:' + c.cc + ';--cc-soft:' + c.soft + ';--cc-ink:' + c.ink + ';--d:' + (Math.random() * 2).toFixed(2) + 's" aria-label="' + c.name + ' 발언 보기">' +
+      '<span class="mtg-ava">' + chiefArt(key) + '</span>' +
+      '<span class="mtg-nm">' + c.name + '</span>' +
+      '</button>';
   }
+
+  function buildMeeting(){
+    var back = $("#mtgBack"), front = $("#mtgFront"), min = $("#mtgMin");
+    if (back) back.innerHTML = MTG_BACK_KEYS.map(seatHTML).join("");
+    if (front) front.innerHTML = MTG_FRONT_KEYS.map(seatHTML).join("");
+    if (mtgDots) mtgDots.innerHTML = MTG_AGENDA.map(function(st, i){
+      var nm = st.key === "all" ? "전원" : (CHIEFS[st.key] ? CHIEFS[st.key].name : "");
+      return '<button class="mtg-dot" type="button" data-i="' + i + '" aria-label="' + (i + 1) + '번째 발언 · ' + nm + ' ' + st.tag + '"></button>';
+    }).join("");
+    if (min) min.innerHTML = MTG_MINUTES.map(function(m){
+      return '<li><b>' + m[0] + '</b><span>' + m[1] + '</span></li>';
+    }).join("");
+
+    $$(".mtg-seat").forEach(function(seat){
+      seat.addEventListener("click", function(){
+        var key = seat.getAttribute("data-key"), i = 0;
+        for (var j = 0; j < MTG_AGENDA.length; j++){ if (MTG_AGENDA[j].key === key){ i = j; break; } }
+        setAuto(false);
+        mtgStep(i);
+      });
+    });
+    if (mtgDots) mtgDots.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest(".mtg-dot") : null;
+      if (!b) return;
+      setAuto(false);
+      mtgStep(parseInt(b.getAttribute("data-i"), 10) || 0);
+    });
+  }
+
+  function mtgStep(i){
+    if (!MTG_AGENDA.length) return;
+    var n = MTG_AGENDA.length;
+    mtgIdx = ((i % n) + n) % n;
+    var st = MTG_AGENDA[mtgIdx];
+    var isAll = st.key === "all";
+    var c = isAll ? CHIEFS.front : CHIEFS[st.key];
+    var seat = null;
+
+    $$(".mtg-seat").forEach(function(s){
+      var key = s.getAttribute("data-key");
+      var on = isAll || key === st.key;
+      s.classList.toggle("on", on);
+      if (on){ s.setAttribute("aria-current", "true"); } else { s.removeAttribute("aria-current"); }
+      if (!isAll && key === st.key && !seat) seat = s;
+    });
+    $$(".mtg-dot").forEach(function(d, j){
+      d.classList.toggle("on", j === mtgIdx);
+    });
+
+    mtgBubble.style.setProperty("--cc", isAll ? "#ff5c9a" : c.cc);
+    mtgBubble.style.setProperty("--cc-soft", isAll ? "#ffeaf3" : c.soft);
+    mtgBubble.style.setProperty("--cc-ink", isAll ? "#c2377a" : c.ink);
+    if (mtgWho) mtgWho.innerHTML = '<i></i>' + (isAll ? "전원" : c.name) + '<em>' + st.tag + '</em>';
+    if (mtgTxt){
+      mtgTxt.innerHTML = st.text;
+      mtgTxt.style.animation = "none";
+      void mtgTxt.offsetWidth;
+      mtgTxt.style.animation = "";
+    }
+
+    var isBack = false;
+    if (seat){ var row = seat.parentNode; isBack = !!row && (" " + row.className + " ").indexOf(" back ") >= 0; }
+    mtgBubble.classList.toggle("up", !!(seat && isBack));
+    mtgBubble.classList.toggle("down", !!(seat && !isBack));
+    if (mtgTail) mtgTail.style.opacity = seat ? "1" : "0";
+
+    requestAnimationFrame(function(){ placeBubble(seat); });
+    scheduleAuto();
+  }
+
+  function placeBubble(seat){
+    if (!mtgTable || !mtgBubble) return;
+    if (!seat){ mtgBubble.style.transform = "translateX(0)"; return; }
+    var tr = mtgTable.getBoundingClientRect();
+    var sr = seat.getBoundingClientRect();
+    var bw = mtgBubble.offsetWidth || 0;
+    var tableCx = tr.left + tr.width / 2;
+    var seatCx = sr.left + sr.width / 2;
+    var maxOff = Math.max(0, (tr.width - bw) / 2 - 4);
+    var off = Math.max(-maxOff, Math.min(maxOff, seatCx - tableCx));
+    mtgBubble.style.transform = "translateX(" + Math.round(off) + "px)";
+    if (mtgTail){
+      var bubbleLeft = tableCx + off - bw / 2;
+      var tx = Math.max(14, Math.min(bw - 14, seatCx - bubbleLeft));
+      mtgTail.style.left = Math.round(tx) + "px";
+    }
+  }
+
+  function scheduleAuto(){
+    clearTimeout(mtgAutoT);
+    if (!mtgAuto) return;
+    if (mtgIdx >= MTG_AGENDA.length - 1){ setAuto(false); return; }
+    mtgAutoT = setTimeout(function(){ mtgStep(mtgIdx + 1); }, 5000);
+  }
+
+  function setAuto(on){
+    mtgAuto = !!on;
+    clearTimeout(mtgAutoT);
+    var b = $("#mtgAuto");
+    if (b){
+      b.setAttribute("aria-pressed", mtgAuto ? "true" : "false");
+      b.innerHTML = mtgAuto ? "⏸ 자동" : "▶ 자동";
+    }
+    if (mtgAuto) scheduleAuto();
+  }
+
   function openMeeting(){
     if (!meeting) return;
     lastFocus = document.activeElement;
-    buildTable();
+    if (!mtgBuilt){ buildMeeting(); mtgBuilt = true; }
     meeting.hidden = false;
+    var card = meeting.querySelector(".meeting-card");
+    if (card) card.scrollTop = 0;
     meetStart = Date.now();
-    meetIdx = 0;
-    if (bubble) bubble.innerHTML = '<b>' + MEET_LINES[0][0] + '</b> · ' + MEET_LINES[0][1];
-    clearInterval(meetTimer); clearInterval(bubbleTimer);
+    if (timerEl) timerEl.textContent = "00:00";
+    clearInterval(meetTimer);
     meetTimer = setInterval(function(){
       var s = Math.floor((Date.now() - meetStart) / 1000);
       if (timerEl) timerEl.textContent = ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2);
     }, 500);
-    bubbleTimer = setInterval(function(){
-      meetIdx = (meetIdx + 1) % MEET_LINES.length;
-      if (bubble){
-        bubble.innerHTML = '<b>' + MEET_LINES[meetIdx][0] + '</b> · ' + MEET_LINES[meetIdx][1];
-        bubble.style.animation = "none";
-        void bubble.offsetWidth;
-        bubble.style.animation = "";
-      }
-    }, 2600);
+    mtgStep(0);
+    setAuto(true);
     var end = $("#meetEnd"); if (end) end.focus();
   }
+
   function closeMeeting(quiet){
     if (!meeting || meeting.hidden) return;
     meeting.hidden = true;
-    clearInterval(meetTimer); clearInterval(bubbleTimer);
-    if (!quiet) toast("📝 회의록 저장 완료. 부서들이 각자 자리로 돌아갔습니다.");
+    setAuto(false);
+    clearInterval(meetTimer);
+    clearTimeout(mtgAutoT);
+    if (!quiet) toast("📝 회의록 저장 완료. 실장들이 각자 자리로 돌아갔습니다.");
   }
+
   ["#meetBtn", "#meetBtn2"].forEach(function(sel){
     var b = $(sel);
     if (b) b.addEventListener("click", openMeeting);
@@ -1132,7 +1347,31 @@ button{font-family:inherit}
   if (meetClose) meetClose.addEventListener("click", function(){ closeMeeting(); });
   if (meetEnd) meetEnd.addEventListener("click", function(){ closeMeeting(); });
   if (meetSnack) meetSnack.addEventListener("click", function(){ giveSnack(2); });
+
+  var mtgPrev = $("#mtgPrev"), mtgNext = $("#mtgNext"), mtgAutoBtn = $("#mtgAuto");
+  if (mtgPrev) mtgPrev.addEventListener("click", function(){ setAuto(false); mtgStep(mtgIdx - 1); });
+  if (mtgNext) mtgNext.addEventListener("click", function(){ setAuto(false); mtgStep(mtgIdx + 1); });
+  if (mtgAutoBtn) mtgAutoBtn.addEventListener("click", function(){
+    var was = mtgAuto;
+    setAuto(!was);
+    if (!was) mtgStep(mtgIdx);
+  });
+  if (mtgBubble) mtgBubble.addEventListener("click", function(){ setAuto(false); mtgStep(mtgIdx + 1); });
   if (meeting) meeting.addEventListener("click", function(e){ if (e.target === meeting) closeMeeting(); });
+
+  document.addEventListener("keydown", function(e){
+    if (!meeting || meeting.hidden) return;
+    if (e.key === "ArrowRight"){ e.preventDefault(); setAuto(false); mtgStep(mtgIdx + 1); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); setAuto(false); mtgStep(mtgIdx - 1); }
+  });
+
+  window.addEventListener("resize", function(){
+    if (!meeting || meeting.hidden) return;
+    var st = MTG_AGENDA[mtgIdx];
+    if (!st) return;
+    var seat = st.key === "all" ? null : $('.mtg-seat[data-key="' + st.key + '"]');
+    placeBubble(seat);
+  });
 
   /* ---------- reveal on scroll ---------- */
   var items = $$(".reveal");
