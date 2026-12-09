@@ -328,19 +328,20 @@ button{font-family:inherit}
 .mtg-seat.on .mtg-nm{background:var(--cc,#ff5c9a);color:#fff;border-color:transparent;transform:translateY(-2px)}
 
 /* 긴 회의 테이블 */
-.mtg-table{position:relative;z-index:1;margin:clamp(2px,1vw,8px) clamp(4px,2vw,20px);padding:clamp(8px,1.8vw,14px) clamp(7px,1.8vw,14px);min-height:clamp(92px,20vw,116px);
+.mtg-table{position:relative;z-index:1;margin:clamp(2px,1vw,8px) clamp(4px,2vw,20px);padding:clamp(9px,1.8vw,15px) clamp(7px,1.8vw,14px);min-height:clamp(96px,21vw,124px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  border-radius:16px;border:2px solid #ffc0d8;
-  background:linear-gradient(180deg,#fffdfe 0%,#fff2f8 44%,#ffd9e9 100%);
-  box-shadow:0 22px 30px -24px rgba(232,57,127,.9),inset 0 2px 0 #fff,inset 0 -12px 20px -14px rgba(232,57,127,.4)}
-.mtg-table::before{content:"";position:absolute;inset:5px;border-radius:11px;border:1.5px dashed rgba(232,57,127,.16);pointer-events:none}
-.mtg-plate{position:absolute;left:9px;top:6px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.8);font-size:8.5px;font-weight:900;letter-spacing:.03em;color:#c98dac;pointer-events:none;white-space:nowrap}
-.mtg-cup{position:absolute;right:13px;bottom:9px;width:15px;height:12px;border-radius:3px 3px 8px 8px;background:#fff;border:2px solid #ffb3d1;pointer-events:none;opacity:.85}
-.mtg-cup i{position:absolute;right:-7px;top:1px;width:6px;height:7px;border:2px solid #ffb3d1;border-left:0;border-radius:0 5px 5px 0}
+  border-radius:16px;border:2px solid #ecc49a;
+  background-image:repeating-linear-gradient(90deg,rgba(186,126,70,.07) 0 2px,transparent 2px 16px),
+    linear-gradient(180deg,#fff8ef 0%,#ffe6c9 46%,#f8d3a9 100%);
+  box-shadow:0 22px 30px -22px rgba(170,105,55,.75),0 7px 0 -3px #e9b98c,inset 0 2px 0 #fff,inset 0 -10px 20px -12px rgba(190,120,60,.45)}
+.mtg-table::before{content:"";position:absolute;inset:5px;border-radius:11px;border:1.5px dashed rgba(180,115,60,.22);pointer-events:none}
+.mtg-plate{position:absolute;left:9px;top:6px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(200,150,100,.25);font-size:8.5px;font-weight:900;letter-spacing:.03em;color:#b08054;pointer-events:none;white-space:nowrap}
+.mtg-cup{position:absolute;right:13px;bottom:9px;width:15px;height:12px;border-radius:3px 3px 8px 8px;background:#fff;border:2px solid #e8a2b8;pointer-events:none;opacity:.9}
+.mtg-cup i{position:absolute;right:-7px;top:1px;width:6px;height:7px;border:2px solid #e8a2b8;border-left:0;border-radius:0 5px 5px 0}
 
 /* 말풍선 (테이블 위, 발언자 자리 쪽으로 꼬리) */
-.mtg-bubble{position:relative;z-index:5;display:block;width:max-content;max-width:100%;margin:0;padding:7px 10px 8px;text-align:left;font:inherit;color:inherit;cursor:pointer;
-  background:#fff;border:2.5px solid var(--cc,#ff5c9a);border-radius:15px;box-shadow:0 14px 24px -18px rgba(43,27,38,.95);
+.mtg-bubble{position:relative;z-index:5;display:block;width:max-content;max-width:min(100%,430px);margin:0;padding:7px 10px 8px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  background:#fff;border:2.5px solid var(--cc,#ff5c9a);border-radius:15px;box-shadow:0 14px 24px -18px rgba(43,27,38,.95),0 2px 0 rgba(255,255,255,.9) inset;
   transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .mtg-bubble:focus-visible{outline:3px solid #ff9dc2;outline-offset:2px}
 .mtg-tail{position:absolute;left:50%;width:12px;height:12px;background:#fff;border:2.5px solid var(--cc,#ff5c9a);transform:translateX(-50%) rotate(45deg);transition:left .32s cubic-bezier(.4,0,.2,1)}
