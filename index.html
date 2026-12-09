@@ -334,6 +334,9 @@ button{font-family:inherit}
   background-image:repeating-linear-gradient(90deg,rgba(186,126,70,.07) 0 2px,transparent 2px 16px),
     linear-gradient(180deg,#fff8ef 0%,#ffe6c9 46%,#f8d3a9 100%);
   box-shadow:0 22px 30px -22px rgba(170,105,55,.75),0 7px 0 -3px #e9b98c,inset 0 2px 0 #fff,inset 0 -10px 20px -12px rgba(190,120,60,.45)}
+.mtg-table.to-back{justify-content:flex-start}
+.mtg-table.to-front{justify-content:flex-end}
+.mtg-table.to-mid{justify-content:center}
 .mtg-table::before{content:"";position:absolute;inset:5px;border-radius:11px;border:1.5px dashed rgba(180,115,60,.22);pointer-events:none}
 .mtg-plate{position:absolute;left:9px;top:6px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(200,150,100,.25);font-size:8.5px;font-weight:900;letter-spacing:.03em;color:#b08054;pointer-events:none;white-space:nowrap}
 .mtg-cup{position:absolute;right:13px;bottom:9px;width:15px;height:12px;border-radius:3px 3px 8px 8px;background:#fff;border:2px solid #e8a2b8;pointer-events:none;opacity:.9}
@@ -350,7 +353,7 @@ button{font-family:inherit}
 .mtg-who{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:900;letter-spacing:.1em;color:#b2447b;line-height:1.4}
 .mtg-who i{flex:none;width:5px;height:5px;border-radius:50%;background:var(--cc,#ff5c9a)}
 .mtg-who em{font-style:normal;font-size:8.5px;letter-spacing:.02em;color:#a8809a;font-weight:900}
-.mtg-txt{display:block;margin-top:2px;font-size:clamp(11.5px,2.9vw,13.5px);font-weight:800;line-height:1.55;color:#3b2430;letter-spacing:-.01em;animation:lineIn .3s both}
+.mtg-txt{display:block;margin-top:2px;font-size:clamp(11.5px,2.9vw,13.5px);font-weight:800;line-height:1.55;color:#3b2430;letter-spacing:-.01em;word-break:keep-all;text-wrap:pretty;animation:lineIn .3s both}
 .mtg-txt b{color:var(--cc-ink,#c2377a);background:linear-gradient(transparent 62%,rgba(255,192,218,.6) 62%);padding:0 1px;border-radius:3px}
 
 /* 진행 컨트롤 */
@@ -1270,6 +1273,11 @@ button{font-family:inherit}
     if (seat){ var row = seat.parentNode; isBack = !!row && (" " + row.className + " ").indexOf(" back ") >= 0; }
     mtgBubble.classList.toggle("up", !!(seat && isBack));
     mtgBubble.classList.toggle("down", !!(seat && !isBack));
+    if (mtgTable){
+      mtgTable.classList.toggle("to-back", !!(seat && isBack));
+      mtgTable.classList.toggle("to-front", !!(seat && !isBack));
+      mtgTable.classList.toggle("to-mid", !seat);
+    }
     if (mtgTail) mtgTail.style.opacity = seat ? "1" : "0";
 
     requestAnimationFrame(function(){ placeBubble(seat); });
@@ -1391,6 +1399,11 @@ button{font-family:inherit}
   setTimeout(function(){
     if (getSnacks() === 0) toast("👋 어서 오세요. 종현 컴퍼니는 지금도 가동 중입니다.");
   }, 900);
+
+  /* ?meet=1 로 들어오면 전체 회의를 바로 연다 (미리보기·공유용) */
+  if (/[?&]meet=1(&|$)/.test(location.search)){
+    setTimeout(openMeeting, 350);
+  }
 })();
 </script>
 </body>
