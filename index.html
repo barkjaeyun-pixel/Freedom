@@ -232,6 +232,52 @@ button{font-family:inherit}
 .p-actions .btn{flex:1;justify-content:center;padding:12px 14px}
 .p-note{margin-top:14px;font-size:11px;color:var(--ink-mute);font-weight:700;text-align:center}
 
+/* ---------- chief (부서 최고 실장) ---------- */
+.chief{position:relative;border-radius:20px;border:2px solid var(--cc-soft,#ffdbea);background:linear-gradient(178deg,#fff 0%,var(--cc-soft,#ffeaf3) 150%);padding:13px 13px 12px;box-shadow:0 18px 36px -30px rgba(43,27,38,.8);overflow:hidden;animation:popIn .34s cubic-bezier(.4,0,.2,1)}
+.chief::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 65% at 106% -8%,rgba(255,255,255,.92),transparent 62%);pointer-events:none}
+.chief-top{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+.chief-ava{width:74px;height:74px;flex:none;border-radius:23px;border:2.5px solid #fff;padding:0;cursor:pointer;background:radial-gradient(120% 120% at 30% 6%,#fff,var(--cc-soft,#ffd0e2));box-shadow:0 12px 22px -16px rgba(43,27,38,.95),inset 0 0 0 1px rgba(255,255,255,.7);display:grid;place-items:center;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .18s ease}
+.chief-ava:hover{transform:translateY(-2px) rotate(-2deg)}
+.chief-ava:active{transform:scale(.96)}
+.chief-ava:focus-visible{outline:3px solid var(--cc,#ff5c9a);outline-offset:2px}
+.chief-ava svg{width:94%;height:94%;display:block;overflow:visible;animation:chiefBob 3.1s ease-in-out infinite}
+.chief-ava.talk svg{animation:chiefHop .62s ease-in-out 2}
+.chief-id{min-width:0;flex:1}
+.chief-tag{display:inline-flex;align-items:center;background:var(--cc-ink,#c2377a);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.12em;padding:3px 8px;border-radius:999px}
+.chief-name{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;color:var(--cc-ink,#c2377a);line-height:1.25;margin-top:5px}
+.chief-role{display:block;font-size:11.5px;font-weight:800;color:var(--ink-soft);margin-top:1px}
+.chief-date{flex:none;align-self:flex-start;background:rgba(255,255,255,.92);border:1px solid var(--cc-soft,#ffdbea);color:var(--cc-ink,#c2377a);border-radius:11px;padding:5px 8px;font-size:10.5px;font-weight:900;letter-spacing:.02em;text-align:center;line-height:1.25}
+.chief-date small{display:block;font-size:8px;color:var(--ink-mute);letter-spacing:.08em;font-weight:900}
+.chief-say{position:relative;z-index:1;margin-top:11px;background:#fff;border:2px solid var(--cc-soft,#ffdbea);border-radius:16px;padding:11px 12px 12px}
+.chief-say::before{content:"";position:absolute;top:-8px;left:31px;width:13px;height:13px;background:#fff;border-left:2px solid var(--cc-soft,#ffdbea);border-top:2px solid var(--cc-soft,#ffdbea);border-radius:4px 0 0 0;transform:rotate(45deg)}
+.say-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9.5px;font-weight:900;letter-spacing:.14em;color:#b2447b}
+.say-label b{color:#8a6072;letter-spacing:.02em;font-weight:900}
+.say-lead{margin-top:6px;font-size:14px;font-weight:900;line-height:1.55;color:#3b2430;letter-spacing:-.01em}
+.say-lead .em{color:var(--cc-ink,#c2377a);background:linear-gradient(transparent 62%,var(--cc-soft,#ffe1ee) 62%);padding:0 1px;border-radius:3px}
+.say-points{margin-top:8px;display:grid;gap:5px}
+.say-points li{list-style:none;display:flex;gap:7px;font-size:12.6px;font-weight:700;line-height:1.5;color:#5a4050;animation:lineIn .42s both}
+.say-points li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--cc,#ff5c9a);margin-top:8px}
+.say-points li:nth-child(1){animation-delay:.08s}
+.say-points li:nth-child(2){animation-delay:.16s}
+.say-points li:nth-child(3){animation-delay:.24s}
+.say-points li:nth-child(4){animation-delay:.32s}
+.chief-foot{display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--cc-soft,#ffdbea);font-size:10.8px;font-weight:800;color:#8a6072;line-height:1.45}
+.chief-foot .dot{width:6px;height:6px;background:var(--cc,#ff5c9a)}
+.chief-foot .dot::after{border-color:var(--cc,#ff5c9a)}
+@keyframes chiefBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.2deg)}}
+@keyframes chiefHop{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-9px) rotate(-3deg)}70%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes lineIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* 실장 name chip on room cards */
+.room-chief{display:inline-flex;align-items:center;gap:5px;margin-top:6px;background:#ffeaf3;border:1px solid rgba(232,57,127,.12);border-radius:999px;padding:2px 9px 2px 7px;font-size:10px;font-weight:900;color:#c2377a;letter-spacing:-.01em;line-height:1.6}
+.room-chief::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75;flex:none}
+.room[data-dept="morning"] .room-chief{background:#fff1dd;color:#8a4a10;border-color:rgba(240,168,60,.22)}
+.room[data-dept="ateez"] .room-chief{background:#f7e7f3;color:#7b2f66;border-color:rgba(176,107,255,.2)}
+.room[data-dept="mail"] .room-chief{background:#def7ee;color:#0f7a5f;border-color:rgba(37,180,143,.22)}
+.room[data-dept="studio"] .room-chief{background:#f0e8ff;color:#5b3aa8;border-color:rgba(139,92,246,.2)}
+.room[data-dept="study"] .room-chief{background:#e7f0ff;color:#1e5cb3;border-color:rgba(59,130,246,.2)}
+.room[data-dept="front"] .room-chief{background:#ffeaf3;color:#c2377a;border-color:rgba(232,57,127,.18)}
+
 /* ---------- meeting ---------- */
 .meeting{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(43,27,38,.58);backdrop-filter:blur(6px)}
 .meeting[hidden]{display:none}
@@ -354,9 +400,9 @@ button{font-family:inherit}
 
 <main id="top">
   <section class="hero wrap">
-    <span class="eyebrow">🩷 비서 1명 · 부서 6개 · 24시간 가동</span>
+    <span class="eyebrow">🩷 최고 실장 6명 · 부서 6개 · 24시간 가동</span>
     <h1>종현이가 일하는 회사,<br><span class="hl">종현 컴퍼니</span></h1>
-    <p class="lead">한글 'ㅈ'을 닮은 핑크색 비서 종현이가 부서마다 열심히 일하고 있어요.<br>방을 눌러 무슨 일을 하는지 구경해 보세요.</p>
+    <p class="lead">한글 'ㅈ'을 닮은 핑크색 비서 종현이가 부서마다 열심히 일하고 있어요.<br>방을 누르면 그 부서 <b>최고 실장</b>이 오늘 있었던 일을 직접 브리핑해 줍니다.</p>
     <div class="hero-cta">
       <button class="btn btn-snack btn-lg" id="snackBtn2" type="button">🍪 응원하기 (간식 주기)</button>
       <button class="btn btn-meet btn-lg" id="meetBtn2" type="button">📣 전체 회의 소집</button>
@@ -372,12 +418,12 @@ button{font-family:inherit}
   <div class="wrap">
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track" id="tickerTrack">
-        <span><b>☀️ 모닝 브리핑실</b> · 오늘 미세먼지 '보통' 확인</span>
-        <span><b>🖤 에이티즈 덕질·직캠팀</b> · 새 직캠 2개 찾음</span>
-        <span><b>📦 메일·배송 감시실</b> · 택배 오늘 도착 예정</span>
-        <span><b>🎬 스튜디오 &amp; 아트실</b> · 배경화면 3종 저장</span>
-        <span><b>📚 숙제·자료 연구실</b> · 12번 문제 검산 완료</span>
-        <span><b>💬 프론트 데스크</b> · 새 메모 3건 접수</span>
+        <span><b>해님 실장</b> · 대야동 낮까지 이슬비, 최고 7°C</span>
+        <span><b>까망 실장</b> · AAA 우영 4K 세로캠 확보 완료</span>
+        <span><b>박스 실장</b> · 스타벅스 무료 음료 쿠폰 확인</span>
+        <span><b>필름 실장</b> · 종현 컴퍼니 사이트 정식 오픈</span>
+        <span><b>연필 실장</b> · 새 숙제 대기 중, 뭐든 환영</span>
+        <span><b>핑크 실장</b> · 생일 메모 2건 접수 완료</span>
       </div>
     </div>
   </div>
@@ -416,6 +462,7 @@ button{font-family:inherit}
             <div class="room-info">
               <div class="room-top"><span class="room-emoji">☀️</span><span class="room-name">모닝 브리핑실</span><span class="room-open">열기 →</span></div>
               <span class="room-desc">아침 날씨·미세먼지·하루 일정을 한 장으로</span>
+              <span class="room-chief">해님 실장</span>
             </div>
           </article>
 
@@ -445,6 +492,7 @@ button{font-family:inherit}
             <div class="room-info">
               <div class="room-top"><span class="room-emoji">📚</span><span class="room-name">숙제·자료 연구실</span><span class="room-open">열기 →</span></div>
               <span class="room-desc">수학 문제 풀이·발표 자료 정리</span>
+              <span class="room-chief">연필 실장</span>
             </div>
           </article>
         </div>
@@ -477,6 +525,7 @@ button{font-family:inherit}
             <div class="room-info">
               <div class="room-top"><span class="room-emoji">🎬</span><span class="room-name">스튜디오 &amp; 아트실</span><span class="room-open">열기 →</span></div>
               <span class="room-desc">숏츠 영상 제작·폰/패드 배경화면 디자인</span>
+              <span class="room-chief">필름 실장</span>
             </div>
           </article>
 
@@ -511,6 +560,7 @@ button{font-family:inherit}
             <div class="room-info">
               <div class="room-top"><span class="room-emoji">🖤</span><span class="room-name">에이티즈 덕질·직캠팀</span><span class="room-open">열기 →</span></div>
               <span class="room-desc">우영 새 직캠·콘서트·티켓팅 일정 관리</span>
+              <span class="room-chief">까망 실장</span>
             </div>
           </article>
         </div>
@@ -550,6 +600,7 @@ button{font-family:inherit}
             <div class="room-info">
               <div class="room-top"><span class="room-emoji">📦</span><span class="room-name">메일·배송 감시실</span><span class="room-open">열기 →</span></div>
               <span class="room-desc">택배 도착·중요 알림·리콜 체크</span>
+              <span class="room-chief">박스 실장</span>
             </div>
           </article>
 
@@ -579,6 +630,7 @@ button{font-family:inherit}
             <div class="room-info">
               <div class="room-top"><span class="room-emoji">💬</span><span class="room-name">프론트 데스크</span><span class="room-open">열기 →</span></div>
               <span class="room-desc">언제든 말 걸면 바로 답하는 소통 창구</span>
+              <span class="room-chief">핑크 실장</span>
             </div>
           </article>
         </div>
@@ -680,6 +732,149 @@ button{font-family:inherit}
       now: ["벨을 닦으며 기다리는 중", "메모를 정리하는 중", "들어온 질문을 확인하는 중"]
     }
   };
+
+  /* ---------- 부서별 최고 실장 (2026-12-09 기준 보고) ---------- */
+  var CHIEFS = {
+    morning: {
+      name: "해님 실장", role: "기상·일정 총괄 실장",
+      cc: "#ff8f3f", soft: "#fff1dd", ink: "#8a4a10",
+      hello: "날씨는 내가 제일 먼저 확인했어!",
+      lead: "오늘 대야동은 낮까지 <span class=\"em\">이슬비</span>에 최고 <span class=\"em\">7°C</span>로 쌀쌀해. 비는 저녁 6시쯤 그쳐!",
+      points: [
+        "우산 꼭 챙기고, 겉옷도 한 겹 더 입고 나가.",
+        "12월 23일 어머님 생신, 캘린더 등록 끝냈어.",
+        "12월 14일 밤 쌍둥이자리 유성우 알림도 대기 중이야."
+      ],
+      strip: "내일 아침 브리핑도 6시 40분에 올릴게."
+    },
+    ateez: {
+      name: "까망 실장", role: "최애 케어 실장",
+      cc: "#a4589a", soft: "#f9e9f4", ink: "#6f2a5c",
+      hello: "우영이 무대는 내가 책임질게!",
+      lead: "AAA 2026 우영 <span class=\"em\">'링가 링가'</span> 공식 무대랑 <span class=\"em\">4K 세로캠</span>까지 다 챙겨 뒀어!",
+      points: [
+        "12월 12일 뮤직뱅크 재팬 일정, 방금 캘린더에 쏙 넣었어.",
+        "다음은 12월 20일 헬로라이브 밋앤콜이야. 알림 걸어 둘게.",
+        "새 직캠 뜨면 제일 먼저 달려갈 준비 완료."
+      ],
+      strip: "무대 영상은 저장해 두고, 새 거 뜨면 바로 알려 줄게."
+    },
+    mail: {
+      name: "박스 실장", role: "물류·알림 실장",
+      cc: "#25b48f", soft: "#e2f9f1", ink: "#0f7a5f",
+      hello: "택배는 내가 지키고 있어!",
+      lead: "어머님 생신 기념 <span class=\"em\">스타벅스 무료 음료 쿠폰</span>, 확인 완료했어!",
+      points: [
+        "오늘부터 1월 6일까지 쓸 수 있어. 놓치지 마.",
+        "치약 택배는 어제 잘 도착했어.",
+        "네이버페이 자동 구매확정 건이랑 테무 배송 대기 건도 지켜보는 중이야."
+      ],
+      strip: "도착하면 바로 알려 줄게. 광고 메일은 내가 걸러."
+    },
+    studio: {
+      name: "필름 실장", role: "콘텐츠·제작 실장",
+      cc: "#8b5cf6", soft: "#f1e9ff", ink: "#5b3aa8",
+      hello: "새 작품 아이디어 있으면 말해 줘!",
+      lead: "드디어 <span class=\"em\">종현 컴퍼니 웹 사이트</span>가 정식으로 열렸어!",
+      points: [
+        "부서 방을 누르면 실장들이 직접 오늘 보고를 해 줘.",
+        "12월 25일 크리스마스 '해리 포터와 마법사의 돌' 드라마 쿠팡플레이 공개 알림도 예약 완료.",
+        "배경화면이나 숏츠도 말만 하면 바로 만들게."
+      ],
+      strip: "다음 작품은 뭐로 할까? 기대하고 있을게."
+    },
+    study: {
+      name: "연필 실장", role: "학습·리서치 실장",
+      cc: "#3b82f6", soft: "#e7f0ff", ink: "#1e5cb3",
+      hello: "문제는 같이 풀면 쉬워져!",
+      lead: "오늘은 아직 새 숙제 의뢰가 없어서 조용해!",
+      points: [
+        "수학 문제, 발표 자료, 영어 단어까지 뭐든 던져 줘.",
+        "코딩 로봇 고르기 같은 조사도 옆에서 도와줄게.",
+        "답만 알려 주는 대신 한 단계씩 같이 풀어 줄 준비 완료야."
+      ],
+      strip: "연필은 항상 깎아 뒀어. 언제든 불러."
+    },
+    front: {
+      name: "핑크 실장", role: "총괄 비서 실장",
+      cc: "#ff5c9a", soft: "#ffeaf3", ink: "#c2377a",
+      hello: "사장님, 부르기만 해!",
+      lead: "사장님, 오늘도 프론트 데스크는 활짝 열려 있어!",
+      points: [
+        "사장님 생일(8/29)이랑 어머님 생신(12/23), 메모장에 딱 적어 뒀어.",
+        "아까 고르던 코딩 로봇 4종도 마음 정해지면 언제든 불러 줘.",
+        "잊으면 안 되는 일은 내가 먼저 말 걸게."
+      ],
+      strip: "무슨 일이든 이 데스크에서 시작하면 돼."
+    }
+  };
+
+  /* 실장별 얼굴 장식 (ㅈ 캐릭터 위에 얹는 인라인 SVG) */
+  var CHIEF_ART = {
+    morning: '<path d="M44 43 q0 -24 26 -24 q26 0 26 24 z" fill="#fff6e2" stroke="#f0a83c" stroke-width="2.6"/>' +
+      '<ellipse cx="70" cy="44" rx="40" ry="6" fill="#ffe6ae" stroke="#f0a83c" stroke-width="2.6"/>' +
+      '<path d="M70 13 v-7" stroke="#ffcf4d" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M96 17 l6 -5" stroke="#ffcf4d" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M44 17 l-6 -5" stroke="#ffcf4d" stroke-width="3.4" stroke-linecap="round"/>',
+    ateez: '<rect x="41" y="50" width="27" height="17" rx="7" fill="#171021" stroke="#ff9dc2" stroke-width="2"/>' +
+      '<rect x="72" y="50" width="27" height="17" rx="7" fill="#171021" stroke="#ff9dc2" stroke-width="2"/>' +
+      '<path d="M68 57 h4" stroke="#ff9dc2" stroke-width="3"/>' +
+      '<path d="M45 55 l7 6" stroke="#ffc2da" stroke-width="2" stroke-linecap="round" opacity=".9"/>' +
+      '<path d="M76 55 l7 6" stroke="#ffc2da" stroke-width="2" stroke-linecap="round" opacity=".9"/>' +
+      '<path d="M119 27 l2.4 6.6 6.6 2.4 -6.6 2.4 -2.4 6.6 -2.4-6.6 -6.6-2.4 6.6-2.4z" fill="#ffd66b"/>',
+    mail: '<rect x="37" y="22" width="66" height="27" rx="4" fill="#dfa76b" stroke="#a9713c" stroke-width="2.6"/>' +
+      '<rect x="63" y="22" width="12" height="27" fill="#ffd66b" stroke="#e8b93f" stroke-width="1.6"/>' +
+      '<path d="M45 30 h13 M45 37 h13" stroke="#a9713c" stroke-width="2" stroke-linecap="round" opacity=".45"/>' +
+      '<path d="M86 32 h10 M86 39 h10" stroke="#a9713c" stroke-width="2" stroke-linecap="round" opacity=".45"/>',
+    studio: '<g transform="rotate(-8 70 36)">' +
+      '<ellipse cx="70" cy="34" rx="30" ry="14.5" fill="#6d3aa8"/>' +
+      '<ellipse cx="70" cy="42" rx="30" ry="5.5" fill="#4d2178"/>' +
+      '<circle cx="93" cy="22" r="3.4" fill="#6d3aa8"/></g>' +
+      '<g transform="translate(116,97)"><circle r="14" fill="#221a30" stroke="#ffd66b" stroke-width="2.6"/><circle r="4" fill="#ffd66b"/><circle cy="-8" r="3" fill="#ffd66b"/><circle cx="7" cy="5" r="3" fill="#ffd66b"/><circle cx="-7" cy="5" r="3" fill="#ffd66b"/></g>',
+    study: '<circle cx="54" cy="59" r="12" fill="rgba(255,255,255,.45)" stroke="#2f6fd0" stroke-width="3.2"/>' +
+      '<circle cx="86" cy="59" r="12" fill="rgba(255,255,255,.45)" stroke="#2f6fd0" stroke-width="3.2"/>' +
+      '<path d="M66 59 h8" stroke="#2f6fd0" stroke-width="3.2"/>' +
+      '<path d="M42 56 l-9 -4 M98 56 l9 -4" stroke="#2f6fd0" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<g><rect x="7" y="32" width="14" height="60" rx="3" fill="#ffd66b" stroke="#e8b93f" stroke-width="2"/>' +
+      '<path d="M7 92 h14 l-7 13 z" fill="#f7dcae" stroke="#e8b93f" stroke-width="2"/>' +
+      '<path d="M11 101 l3 4 3-4" fill="#3a2a22"/>' +
+      '<rect x="7" y="22" width="14" height="10" rx="3" fill="#ff9dc2" stroke="#e8397f" stroke-width="2"/></g>',
+    front: '<path d="M28 56 a42 42 0 0 1 84 0" fill="none" stroke="#ff5c9a" stroke-width="6" stroke-linecap="round"/>' +
+      '<rect x="20" y="50" width="15" height="26" rx="7.5" fill="#ff5c9a"/>' +
+      '<rect x="105" y="50" width="15" height="26" rx="7.5" fill="#ff5c9a"/>' +
+      '<path d="M27 76 q0 16 18 16 h8" fill="none" stroke="#ff5c9a" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="56" cy="92" r="4.2" fill="#ff5c9a"/>'
+  };
+
+  function chiefArt(key){
+    var c = CHIEFS[key];
+    return '<svg viewBox="0 0 140 152" aria-hidden="true" style="--j-pink:' + c.cc + '">' +
+      '<ellipse cx="70" cy="140" rx="42" ry="6.5" fill="rgba(43,27,38,.12)"/>' +
+      '<use href="#j" x="10" y="22" width="120" height="120"/>' +
+      (CHIEF_ART[key] || '') + '</svg>';
+  }
+
+  function chiefBlock(key){
+    var c = CHIEFS[key];
+    if (!c) return '';
+    return '<div class="chief" style="--cc:' + c.cc + ';--cc-soft:' + c.soft + ';--cc-ink:' + c.ink + '">' +
+      '<div class="chief-top">' +
+        '<button class="chief-ava" id="chiefAva" type="button" aria-label="' + c.name + '에게 말 걸기">' + chiefArt(key) + '</button>' +
+        '<div class="chief-id">' +
+          '<span class="chief-tag">최고 실장</span>' +
+          '<strong class="chief-name">' + c.name + '</strong>' +
+          '<span class="chief-role">' + c.role + '</span>' +
+        '</div>' +
+        '<div class="chief-date">12/9<small>수요일</small></div>' +
+      '</div>' +
+      '<div class="chief-say">' +
+        '<div class="say-label"><span>오늘의 보고</span><b>2026.12.09</b></div>' +
+        '<p class="say-lead">' + c.lead + '</p>' +
+        '<ul class="say-points">' + c.points.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+      '</div>' +
+      '<div class="chief-foot"><span class="dot"></span>' + c.strip + '</div>' +
+    '</div>';
+  }
 
   /* ---------- saved snack count ---------- */
   var KEY = "jc-snacks";
@@ -804,6 +999,7 @@ button{font-family:inherit}
         '<div class="p-live"><i class="dot"></i>가동 중 · ' + d.badge + '</div>' +
       '</div>' +
       '<div class="p-content">' +
+        chiefBlock(key) +
         '<p class="p-desc">' + d.desc + '</p>' +
         '<div class="p-sec"><h3>지금 하는 일</h3>' +
           '<div class="p-now"><span id="pNow">' + d.now[0] + '</span>' +
@@ -833,6 +1029,15 @@ button{font-family:inherit}
 
     var pSnack = $("#pSnack");
     if (pSnack) pSnack.addEventListener("click", function(){ giveSnack(1); closePanel(); });
+    var ava = $("#chiefAva");
+    if (ava) ava.addEventListener("click", function(){
+      ava.classList.remove("talk");
+      void ava.offsetWidth;
+      ava.classList.add("talk");
+      var cc = CHIEFS[key];
+      if (cc) toast(cc.name + ": " + cc.hello);
+      setTimeout(function(){ ava.classList.remove("talk"); }, 1400);
+    });
     var pClose2 = $("#pClose2");
     if (pClose2) pClose2.addEventListener("click", closePanel);
     if (panelClose) panelClose.focus();
@@ -862,12 +1067,12 @@ button{font-family:inherit}
   var meeting = $("#meeting"), table = $("#meetingTable"), bubble = $("#meetBubble"), timerEl = $("#meetTimer");
   var meetTimer = null, bubbleTimer = null, meetStart = 0, meetIdx = 0;
   var MEET_LINES = [
-    ["모닝 브리핑실", "내일 아침 브리핑은 6시 40분에 올리겠습니다."],
-    ["숙제·자료 연구실", "오늘 나온 문제는 전부 검산까지 끝냈습니다."],
-    ["스튜디오 &amp; 아트실", "배경화면 3종은 오늘 안에 마무리합니다."],
-    ["에이티즈 덕질·직캠팀", "새 직캠 알림은 제가 실시간으로 보겠습니다."],
-    ["메일·배송 감시실", "택배는 내일 오전 도착 예정입니다. 알림 걸어뒀어요."],
-    ["프론트 데스크", "새로 들어온 메모 3건, 회의 끝나고 바로 처리합니다."],
+    ["해님 실장", "오늘은 낮까지 이슬비입니다. 비는 저녁 6시쯤 그칩니다."],
+    ["연필 실장", "새 숙제는 아직 없습니다. 뭐든 던져 주세요."],
+    ["필름 실장", "종현 컴퍼니 웹 사이트, 오늘 정식으로 열었습니다!"],
+    ["까망 실장", "AAA 우영 무대랑 4K 세로캠, 전부 확보했습니다."],
+    ["박스 실장", "무료 음료 쿠폰 확인 완료, 치약 택배도 잘 도착했습니다."],
+    ["핑크 실장", "생일 메모 두 건, 제가 확실히 챙겼습니다."],
     ["전원", "오늘도 하나도 놓치지 않겠습니다!"]
   ];
   function buildTable(){
@@ -876,7 +1081,7 @@ button{font-family:inherit}
     Object.keys(DEPTS).forEach(function(k){
       var d = DEPTS[k];
       html += '<div class="mini"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#j"/></svg>' +
-              '<em>' + d.emoji + '</em><small>' + d.name.split(" ")[0] + '</small></div>';
+              '<em>' + d.emoji + '</em><small>' + (CHIEFS[k] ? CHIEFS[k].name : d.name.split(" ")[0]) + '</small></div>';
     });
     table.innerHTML = html;
   }
