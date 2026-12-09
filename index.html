@@ -267,6 +267,15 @@ button{font-family:inherit}
 @keyframes chiefBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.2deg)}}
 @keyframes chiefHop{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-9px) rotate(-3deg)}70%{transform:translateY(-2px) rotate(2deg)}}
 @keyframes lineIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:380px){
+  .chief{padding:11px 11px 10px}
+  .chief-ava{width:64px;height:64px;border-radius:20px}
+  .chief-name{font-size:17.5px}
+  .chief-role{font-size:11px}
+  .chief-date{font-size:9.5px;padding:4px 6px}
+  .say-lead{font-size:13.4px}
+  .say-points li{font-size:12.2px}
+}
 
 /* 실장 name chip on room cards */
 .room-chief{display:inline-flex;align-items:center;gap:5px;margin-top:6px;background:#ffeaf3;border:1px solid rgba(232,57,127,.12);border-radius:999px;padding:2px 9px 2px 7px;font-size:10px;font-weight:900;color:#c2377a;letter-spacing:-.01em;line-height:1.6}
