@@ -72,8 +72,7 @@ button{font-family:inherit}
 .nb-state{font-size:11.5px;font-weight:800;color:var(--ink-mute);letter-spacing:-.01em}
 .nb-clock{flex:none;display:flex;align-items:baseline;font-variant-numeric:tabular-nums;line-height:1;
   font-size:clamp(27px,7.6vw,34px);font-weight:900;letter-spacing:-.02em;color:var(--pink-deep)}
-.nb-clock .sec{font-size:.6em;color:#e58cb2;margin-left:1px}
-.nb-clock .colon{animation:pulse 2s ease-in-out infinite}
+.nb-clock .sec{font-size:.62em;color:#e58cb2;letter-spacing:0}
 .nb-upd{width:100%;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--ink-mute);
   border-top:1px dashed var(--pink-line);padding-top:8px;margin-top:1px;letter-spacing:-.01em}
 .nb-upd b{color:#b2447b;font-weight:900}
@@ -513,7 +512,7 @@ button{font-family:inherit}
         <span class="nb-date" id="nbDate">----.--.-- ---요일</span>
         <span class="nb-state" id="nbState">가동 중</span>
       </div>
-      <div class="nb-clock" aria-hidden="true"><span id="nbHM">--:--</span><span class="colon" id="nbColon">:</span><span class="sec" id="nbS">--</span></div>
+      <div class="nb-clock" aria-hidden="true"><span id="nbHM">--:--</span><span class="sec" id="nbS">:--</span></div>
       <p class="nb-upd">브리핑 기준 <b id="nbUpdated">불러오는 중</b> 업데이트 · 날짜와 시계는 실시간</p>
     </div>
     <div class="hero-cta">
@@ -1045,7 +1044,7 @@ button{font-family:inherit}
     var t = kstNow();
     var hms = pad2(t.h) + ":" + pad2(t.mi) + ":" + pad2(t.s);
     var hm = pad2(t.h) + ":" + pad2(t.mi);
-    var sec = pad2(t.s);
+    var sec = ":" + pad2(t.s);
     var dateStr = ymd(t) + " " + WD_LONG[t.wd];
     if (clockEl && clockEl.textContent !== hms) clockEl.textContent = hms;
     if (nbHM && nbHM.textContent !== hm) nbHM.textContent = hm;
